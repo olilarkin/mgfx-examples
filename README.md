@@ -8,7 +8,7 @@ JavaScript and TypeScript sketches for [MGFX](https://github.com/olilarkin/mgfx)
 | ![Pinboard](screenshots/pinboard.jpg)<br>Pinboard | ![Pool Synth](screenshots/pool_synth.jpg)<br>Pool Synth | ![Turnstone](screenshots/turnstone.jpg)<br>Turnstone |
 | ![Mycelium](screenshots/mycelium.jpg)<br>Mycelium | ![In Bloom](screenshots/bloom.jpg)<br>In Bloom | ![Koi pond](screenshots/koi.jpg)<br>Koi pond |
 | ![The Long Way Up](screenshots/escher.jpg)<br>The Long Way Up | ![Spiral](screenshots/sketch.jpg)<br>Spiral | ![Alpacalypse](screenshots/alpaca_tunnel.jpg)<br>Alpacalypse |
-| ![Sample Accurate](screenshots/sample_accurate.jpg)<br>Sample Accurate | ![Kaleidoscope](screenshots/kaleidoscope.jpg)<br>Kaleidoscope | |
+| ![Sample Accurate](screenshots/sample_accurate.jpg)<br>Sample Accurate | ![Kaleidoscope](screenshots/kaleidoscope.jpg)<br>Kaleidoscope | ![Overtone](screenshots/overtone.jpg)<br>[Overtone](overtone.js) |
 
 ## Running
 
@@ -22,12 +22,21 @@ Then run any sketch from the root of this repository:
 
 ```sh
 mgfx run lantern.js
+mgfx run overtone.js --fullscreen
 mgfx run typescript/koi.ts --width 960 --height 640
 ```
 
 TypeScript sketches also need [esbuild](https://esbuild.github.io) on your PATH (`brew install esbuild`).
 
 Add `--watch` to reload when you save the script, or `--fullscreen` to fill the screen. `mgfx run --help` lists the other options.
+
+### Overtone and Ableton Link
+
+Enable Link in Live and run [Overtone](overtone.js). The top right shows the peer count, tempo and position in a four-beat cycle. The sketch follows the shared clock without sending tempo or transport changes. Press **S** to follow Start/Stop if your peer also has it enabled. For local tempo control, turn Link off with **L** and use **−** and **+**.
+
+Audio analysis is optional. To react to Live's mix, route it to a loopback input, press **D** to select the device, then **M** to listen. Bass changes the size of the shape, mids bend the ribbons and highs light up the particles. The sketch sends no audio to the speakers.
+
+Press **1–3** for shapes, **C** for colors, **←/→** to adjust display timing in 5 ms steps, **H** for a clean projection or **?** for all controls.
 
 ## Exporting
 
