@@ -8,7 +8,7 @@ JavaScript and TypeScript sketches for [MGFX](https://github.com/olilarkin/mgfx)
 | ![Pinboard](screenshots/pinboard.jpg)<br>Pinboard | ![Pool Synth](screenshots/pool_synth.jpg)<br>Pool Synth | ![Turnstone](screenshots/turnstone.jpg)<br>Turnstone |
 | ![Mycelium](screenshots/mycelium.jpg)<br>Mycelium | ![In Bloom](screenshots/bloom.jpg)<br>In Bloom | ![Koi pond](screenshots/koi.jpg)<br>Koi pond |
 | ![The Long Way Up](screenshots/escher.jpg)<br>The Long Way Up | ![Spiral](screenshots/sketch.jpg)<br>Spiral | ![Alpacalypse](screenshots/alpaca_tunnel.jpg)<br>Alpacalypse |
-| ![Sample Accurate](screenshots/sample_accurate.jpg)<br>Sample Accurate | ![Kaleidoscope](screenshots/kaleidoscope.jpg)<br>Kaleidoscope | |
+| ![Sample Accurate](screenshots/sample_accurate.jpg)<br>Sample Accurate | ![Kaleidoscope](screenshots/kaleidoscope.jpg)<br>Kaleidoscope | ![Wet Show](screenshots/wet_show.jpg)<br>[Wet Show](wet_show.js) |
 
 ## Running
 
@@ -28,6 +28,16 @@ mgfx run typescript/koi.ts --width 960 --height 640
 TypeScript sketches also need [esbuild](https://esbuild.github.io) on your PATH (`brew install esbuild`).
 
 Add `--watch` to reload when you save the script, or `--fullscreen` to fill the screen. `mgfx run --help` lists the other options.
+
+### Wet Show
+
+[Wet Show](wet_show.js) simulates a 1960s liquid light show with oil and dye between glass plates. It runs on WebGPU and generates the projection without any media files.
+
+```sh
+mgfx run wet_show.js --width 1280 --height 720 --watch
+```
+
+Press **1–4** to switch plates. Try **3** (Squeeze) to see the blue drops merge and stretch apart. Click to pour ink or drag to stir. **Tab** opens the controls for colours, viscosity, surface tension and coalescence. Close the panel with **Tab** to stir again.
 
 ## Exporting
 
