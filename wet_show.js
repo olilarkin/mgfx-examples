@@ -5,7 +5,8 @@
 //
 // 1–4 load plates, P changes just the colours, Tab opens the mixing desk.
 // With the desk hidden, click to pour or drag to stir. Space pauses, R restarts,
-// N mixes a new plate. Set Border to zero for a full-bleed projection.
+// N mixes a new plate. Tilt a laptop with a motion sensor and the liquid runs
+// downhill, the heavy inks first. L takes the way it is held now as level. Set Border to zero for a full-bleed projection.
 // 1 Ribbon, 2 Emulsion, 3 Squeeze, 4 Ultraviolet.
 // Raise Coalescence to join drops sooner. Lower Surface tension for easier breakup.
 // The simulation needs the WebGPU backend of 'mgfx run'.
@@ -34,6 +35,7 @@ const merge = param("coalescence", 1, 0, 2);
 const viscosity = param("viscosity", 1, 0.1, 3);
 const supply = param("supply", 1, 0, 2);
 const drops = param("drops", 1, 0, 2);
+const tilt = param("tilt", 1, 0, 3);
 const zoom = param("zoom", 1, 0.8, 2.5);
 const gate = param("border", 1, 0, 1);
 const grain = param("grain", 1, 0, 2);
@@ -72,7 +74,7 @@ function setPlate(i) {
     reset = true;
 }
 const sliders = {Speed:rate, Stirring:stir, Viscosity:viscosity, "Surface tension":tension,
-    Coalescence:merge, "Fresh ink":supply, Droplets:drops, Zoom:zoom, Exposure:gain, Reflections:gloss,
+    Coalescence:merge, "Fresh ink":supply, Droplets:drops, Tilt:tilt, Zoom:zoom, Exposure:gain, Reflections:gloss,
     Softness:focus, Grain:grain, Border:gate};
 setImGuiRender(() => {
     if (!panel) return;
@@ -109,9 +111,23 @@ canvas.addEventListener("keydown", e => {
     if (/^[1-4]$/.test(k)) setPlate(Number(k));
     if (k === "p") loadPalette((currentPalette()+1) % (names.length+(custom ? 1 : 0)));
     if (k === "r") reset = true;
+    if (k === "l") level = null;
     if (k === "n") seed.value = seed.value % 9999 + 1;
     if (k === " ") paused = !paused;
     if (k === "tab") panel = !panel;
+});
+// Gravity along the plate, in g: x to the right and y down the picture. The
+// first reading counts as level, so the laptop need not lie flat to begin with.
+let level = null;
+const pull = [0,0], lean = [0,0];
+window.addEventListener("devicemotion", e => {
+    const a = e.accelerationIncludingGravity;
+    if (a?.x == null) return;  // no sensor
+    // The sensor reports the reaction to gravity, with y towards the hinge.
+    const now = [-a.x/9.80665, a.y/9.80665];
+    level ??= now;
+    pull[0] = now[0]-level[0];
+    pull[1] = now[1]-level[1];
 });
 function viewport() {
     const aspect = canvas.width / Math.max(canvas.height, 1);
@@ -149,6 +165,7 @@ struct Settings {
     lens: vec4f,        // gate, grain, defocus, exposure
     drag: vec4f,        // centre and velocity
     light: vec4f,       // gloss, squeeze envelope, reset, coalescence
+    tilt: vec4f,        // acceleration along the plate, x and y
     sources: array<vec4f, 5>,   // x, y, increment in radius squared, ink
     ink: array<vec4f, 9>,
 }
@@ -246,7 +263,15 @@ fn stress(field: texture_2d<f32>, x: vec2f, mask: vec4f) -> vec2f {
     let mean = (sampleV(q+vec2f(texel.x,0))+sampleV(q-vec2f(texel.x,0))+
                 sampleV(q+vec2f(0,texel.y))+sampleV(q-vec2f(0,texel.y)))*0.25;
     var v = mix(sampleV(q),mean,min(0.9,dt*19.0*u.flow.z));
-    let imposed = drive(p);
+    var imposed = drive(p);
+    if (u.light.z==0) {
+        // On a tilted plate the sheet slides downhill. The inks differ in
+        // density, so the heavy ones overtake and fold into the light ones.
+        let m = textureSampleLevel(a,s,x,0);
+        let n = textureSampleLevel(b,s,x,0);
+        let weight = dot(m,vec4f(0.45,1.0,0.8,0.3))+dot(n.xy,vec2f(0.1,0.65));
+        imposed += u.tilt.xy*(0.5+2.6*weight)/u.flow.z;
+    }
     v = mix(v,imposed,1.0-exp(-dt*6.2/u.flow.z));
     v += dt*0.27*u.flow.y*(stress(a,x,vec4f(1))+stress(b,x,vec4f(1,1,0,0)));
     v += min(0.51,dt*23.0)*textureSampleLevel(wake,s,x,0).xy;
@@ -632,7 +657,8 @@ fn step(@builtin(global_invocation_id) index: vec3u) {
     let slip = (0.91+0.16*drop.marks.x)*mix(1.0,0.43,u.light.y);
     let lag = select(0.026+1.25*r,0.009+0.28*r,mode==3);
     let v = current(p);
-    drop.speed = mix(drop.speed,v*slip,1.0-exp(-dt/lag));
+    let run = u.tilt.xy*min(1.0,14.0*r);  // large drops run ahead of the film
+    drop.speed = mix(drop.speed,v*slip+run,1.0-exp(-dt/lag));
     let collision = push/max(1.0,length(push)/max(0.002,0.42*r));
     drop.pos = local(p+dt*drop.speed+select(min(0.59,dt*35.0),0.58,dt==0)*collision);
     if (dt>0 && r>0.003) {
@@ -930,7 +956,7 @@ async function main() {
     const sampler = device.createSampler({magFilter:"linear",minFilter:"linear",
         addressModeU:"repeat", addressModeV:"repeat"});
     const clamp = device.createSampler({magFilter:"linear",minFilter:"linear"});
-    const params = storage((11+swatches.length)*16,GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST);
+    const params = storage((12+swatches.length)*16,GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST);
     const uniform = {buffer:params};
     function pipeline(code, formats, vs="vs", fs="fs", blend) {
         const module = device.createShaderModule({code});
@@ -1003,6 +1029,9 @@ async function main() {
         const dragScale = hand.down ? Math.min(1,1.5/Math.max(0.001,Math.hypot(vx,vy))) : 0;
         hand.prevX = hand.x;
         hand.prevY = hand.y;
+        // The liquid takes a moment to follow a quick knock.
+        const follow = 1-Math.exp(-dt*9);
+        for (let j=0; j<2; ++j) lean[j] += (Math.min(1,Math.max(-1,pull[j]))-lean[j])*follow;
         const amount = Math.min(dt,hand.pour)*0.061;
         hand.pour -= Math.min(dt,hand.pour);
         const data = new Float32Array([
@@ -1011,6 +1040,7 @@ async function main() {
             gate.value,grain.value,focus.value,gain.value,
             hand.x,hand.y,vx*dragScale,vy*dragScale,
             gloss.value,press,+reset,merge.value,
+            lean[0]*tilt.value,lean[1]*tilt.value,0,0,
             hand.x,hand.y,amount,Math.round(brush.value)-1,
             ...pipette(time,dt,0,mode),...pipette(time,dt,1,mode),
             ...pipette(time,dt,2,mode),...pipette(time,dt,3,mode),
