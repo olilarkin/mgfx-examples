@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 32" fill="none" stroke-width="3.4" stroke-linecap="round">
+  <path id="wave" d="M2 12C10 12 10 3 16 3S24 21 30 21S36 12 46 12" stroke="#ff585f"/>
+  <path d="M2 16C10 16 10 7 16 7S24 25 30 25S36 16 46 16" stroke="#62eea7"/>
+  <path d="M2 20C10 20 10 11 16 11S24 29 30 29S36 20 46 20" stroke="#758bff"/>
+</svg>

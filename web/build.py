@@ -1,0 +1,144 @@
+"""Build the GitHub Pages site from the tracked MGFX sketches."""
+
+import gzip
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO = "https://github.com/" + os.getenv("GITHUB_REPOSITORY", "olilarkin/mgfx-examples")
+TITLES = {
+    "alpaca_tunnel": "Alpacalypse",
+    "bloom": "In Bloom",
+    "escher": "The Long Way Up",
+    "helio_6": "Helio-6",
+    "image_cube": "Image cube",
+    "koi": "Koi pond",
+    "mycelium_ball": "Mycelium ball",
+    "opart_demo": "Op Art",
+    "oscilloscope": "OS-72 oscilloscope",
+    "sketch": "Spiral",
+}
+FEATURED = ["lantern", "turnstone", "pelagia", "wet_show", "pinboard", "mycelium_ball"]
+
+
+def examples():
+    paths = subprocess.check_output([
+        "git", "ls-files", "-z", "--", ":(glob)*.js", ":(glob)typescript/*.ts",
+        ":(glob)typescript/*/main.ts", ":(exclude)*.d.ts",
+    ], text=True)
+    entries = {}
+    for name in paths.rstrip("\0").split("\0"):
+        path = Path(name)
+        slug = path.parent.name if path.name == "main.ts" else path.stem
+        if not re.fullmatch(r"[a-zA-Z0-9_-]+", slug) or slug in entries:
+            raise ValueError(f"Invalid or duplicate demo name for {name}")
+        entries[slug] = path
+    return entries
+
+
+def export(entry, output):
+    # Include only the images and sounds used by this sketch.
+    assets = re.findall(r"""["'](?:res://)?((?:images|sounds)/[^"'\n]+)["']""",
+                        entry.read_text(encoding="utf-8"))
+    command = ["mgfx", "compile", entry, "--web", "-o", output]
+    for asset in sorted(set(assets)):
+        command.extend(["--include", asset])
+    print(f"Exporting {entry}", flush=True)
+    subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
+
+    page = (output / "index.html").read_text(encoding="utf-8")
+    manifest = re.search(r'id="project">(.*?)</script>', page)
+    if not manifest:
+        raise ValueError(f"Unexpected MGFX web export for {entry}")
+    project = json.loads(manifest.group(1))
+    if project["entry"] not in project["files"]:
+        raise ValueError(f"Missing entry for {entry}")
+    for path in project["files"]:
+        if not (output / "project" / path).is_file():
+            raise FileNotFoundError(path)
+    return page
+
+
+def shared_runtime(output, site):
+    # Version the loader and binary together, independently of the sketches.
+    wasm = (output / "mgfx.wasm").read_bytes()
+    digest = hashlib.sha256(wasm)
+    digest.update((output / "mgfx.js").read_bytes())
+    digest.update(Path("web/runtime.js").read_bytes())
+    runtime = site / ("runtime-" + digest.hexdigest()[:16])
+    if not runtime.exists():
+        runtime.mkdir()
+        shutil.copyfile(output / "mgfx.js", runtime / "mgfx.js")
+        shutil.copyfile("web/runtime.js", runtime / "runtime.js")
+        (runtime / "mgfx.wasm.gz").write_bytes(gzip.compress(wasm, compresslevel=9, mtime=0))
+    return runtime.name
+
+
+def demo_page(page, runtime, title, nav):
+    # Keep the CLI's WebGPU checks, file loading, resizing and input logic.
+    # Fail the build if a CLI upgrade changes the loader we depend on.
+    scripts = f'''<script defer src="../{runtime}/mgfx.js"></script>
+  <script type="module">
+    import start from "../{runtime}/runtime.js";'''
+    page, loaders = re.subn(r'<script src="mgfx\.js"></script>\s*<script type="module">', scripts, page)
+    page, calls = re.subn(r'const mgfx = await MgfxModule\(.*\);', 'const mgfx = await start();', page)
+    if loaders != 1 or calls != 1:
+        raise ValueError("The MGFX page template changed. Check web/runtime.js.")
+    page = re.sub(r"<title>.*?</title>", f"<title>{title} · MGFX</title>", page)
+    page = page.replace('href="data:,"', 'href="../wave.svg"')
+    return page.replace("<body>", "<body>\n" + nav)
+
+
+def build(site, output):
+    entries = examples()
+    order = [key for key in FEATURED if key in entries] + sorted(entries.keys() - set(FEATURED))
+    gallery = Path("web/index.html").read_text(encoding="utf-8")
+    bar = Path("web/bar.html").read_text(encoding="utf-8")
+    shutil.copyfile("web/wave.svg", site / "wave.svg")
+    shutil.copyfile("LICENSE", site / "LICENSE.txt")
+    cards = []
+    for slug in order:
+        entry = entries[slug]
+        title = escape(TITLES.get(slug, slug.replace("_", " ").title()))
+        source = f"{REPO}/blob/main/{entry.as_posix()}"
+        page = export(entry, output)
+        runtime = shared_runtime(output, site)
+        demo = site / slug
+        shutil.copytree(output / "project", demo / "project")
+        nav = bar.replace("@TITLE@", title).replace("@SOURCE@", source)
+        (demo / "index.html").write_text(demo_page(page, runtime, title, nav), encoding="utf-8")
+
+        screenshot = Path(f"screenshots/{slug}.jpg")
+        preview = '<span class="placeholder"></span>'
+        if screenshot.is_file():
+            shutil.copyfile(screenshot, demo / "preview.jpg")
+            preview = f'<img loading="lazy" width="960" height="640" alt="" src="{slug}/preview.jpg">'
+        language = entry.suffix[1:].upper()
+        cards.append(f"""<article>
+      <a class="demo" href="{slug}/">{preview}<span class="title">{title}</span></a>
+      <a class="source" href="{source}" aria-label="{title} source code">&lt;/&gt; {language}</a>
+    </article>""")
+
+    if len(list(site.rglob("mgfx.wasm*"))) != 1:
+        raise ValueError("Expected a single shared MGFX runtime")
+    gallery = gallery.replace("@REPO@", REPO).replace("@COUNT@", str(len(cards)))
+    (site / "index.html").write_text(gallery.replace("@CARDS@", "\n    ".join(cards)), encoding="utf-8")
+    print(f"Built {len(cards)} demos sharing {runtime}/mgfx.wasm.gz")
+
+
+if __name__ == "__main__":
+    os.chdir(ROOT)
+    with tempfile.TemporaryDirectory(dir=ROOT) as temp:
+        site = Path(temp) / "site"
+        site.mkdir()
+        build(site, Path(temp) / "export")
+        if Path("_site").exists():
+            shutil.rmtree("_site")
+        site.rename("_site")

@@ -1,0 +1,27 @@
+<style>
+  #stage { top: 44px; background: #101113; }
+  #stage:fullscreen { inset: 0; }
+  nav { display: flex; align-items: center; gap: 18px; padding: 0 16px; height: 44px; background: #101113; }
+  nav a, nav button { color: #cccdd1; text-decoration: none; font: inherit; }
+  nav a:hover, nav button:hover { color: #83f3bb; }
+  nav strong { margin-right: auto; color: white; font-weight: 550; }
+  nav button { background: none; border: 0; padding: 8px; margin-right: -8px; cursor: pointer; }
+  nav svg { display: block; }
+  @media (max-width: 480px) { nav { font-size: 12px; gap: 10px; padding: 0 10px; } }
+</style>
+<nav>
+  <a href="../">← Examples</a>
+  <strong>@TITLE@</strong>
+  <a href="@SOURCE@">Source ↗</a>
+  <button type="button" aria-label="Full screen" title="Full screen" hidden>
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M2 7V2H7 M11 2H16V7 M16 11V16H11 M7 16H2V11"/>
+    </svg>
+  </button>
+</nav>
+<script type="module">
+  const button = document.querySelector("nav button");
+  button.hidden = !document.fullscreenEnabled;
+  button.onclick = () => document.getElementById("stage").requestFullscreen();
+  document.addEventListener("fullscreenchange", () => document.getElementById("canvas").focus());
+</script>
