@@ -41,6 +41,8 @@ Press **1–4** to switch plates. Try **3** (Squeeze) to see the blue drops merg
 
 On an Apple silicon MacBook with a motion sensor, tilt the laptop and the liquid runs downhill. The position it starts in counts as level. Press **L** to take a new one, and set **Tilt** in the controls to change how strongly it reacts.
 
+The rounded border is a tank that holds the liquid and the drops in, so the drops gather at the low side when you tilt. Press **T** or clear **Tank** in the controls to let the liquid flow past the edge instead. Switching it starts the plate again.
+
 ### Helio-6 widget example
 
 [Helio-6](helio_6.js) is a playable six-voice synth with a panel inspired by Roland instruments of the late 1970s and early 1980s.
