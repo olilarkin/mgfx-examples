@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/" + os.getenv("GITHUB_REPOSITORY", "olilarkin/mgfx-examples")
@@ -63,7 +64,13 @@ def export(entry, output):
     for path in project["files"]:
         if not (output / "project" / path).is_file():
             raise FileNotFoundError(path)
-    return page
+    # The CLI normally waits for WebAssembly and WebGPU before fetching files.
+    # Start those requests in parallel as soon as the demo page opens.
+    preloads = "\n".join(
+        f'  <link rel="preload" as="fetch" crossorigin href="project/{quote(path)}">'
+        for path in project["files"]
+    )
+    return page.replace("</head>", preloads + "\n</head>")
 
 
 def shared_runtime(output, site):
