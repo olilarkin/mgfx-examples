@@ -8,7 +8,8 @@ JavaScript and TypeScript sketches for [MGFX](https://github.com/olilarkin/mgfx)
 | ![Pinboard](screenshots/pinboard.jpg)<br>Pinboard | ![Pool Synth](screenshots/pool_synth.jpg)<br>Pool Synth | ![Turnstone](screenshots/turnstone.jpg)<br>Turnstone |
 | ![Mycelium](screenshots/mycelium.jpg)<br>Mycelium | ![In Bloom](screenshots/bloom.jpg)<br>In Bloom | ![Koi pond](screenshots/koi.jpg)<br>Koi pond |
 | ![The Long Way Up](screenshots/escher.jpg)<br>The Long Way Up | ![Spiral](screenshots/sketch.jpg)<br>Spiral | ![Alpacalypse](screenshots/alpaca_tunnel.jpg)<br>Alpacalypse |
-| ![Sample Accurate](screenshots/sample_accurate.jpg)<br>Sample Accurate | ![Kaleidoscope](screenshots/kaleidoscope.jpg)<br>Kaleidoscope | ![Jelly](screenshots/jelly.jpg)<br>[Jelly](jelly.js) |
+| ![Sample Accurate](screenshots/sample_accurate.jpg)<br>Sample Accurate | ![Kaleidoscope](screenshots/kaleidoscope.jpg)<br>Kaleidoscope | ![Wet Show](screenshots/wet_show.jpg)<br>[Wet Show](wet_show.js) |
+| ![Jelly](screenshots/jelly.jpg)<br>[Jelly](jelly.js) | | |
 
 ## Running
 
@@ -29,6 +30,42 @@ mgfx run typescript/koi.ts --width 960 --height 640
 TypeScript sketches also need [esbuild](https://esbuild.github.io) on your PATH (`brew install esbuild`).
 
 Add `--watch` to reload when you save the script, or `--fullscreen` to fill the screen. `mgfx run --help` lists the other options.
+
+### Jelly
+
+[Jelly](jelly.js) is a 25-voice synth with a stretchable WebGPU panel and a stereo Web Audio engine. Press **Space** to turn on Hold, play a chord, then drag the pink case sideways to bend the pitch or vertically to change the brightness. Let go to hear the chord spring back into tune.
+
+- Play with the mouse or `A W S E D F T G Y H U J K O L P ; '`. **Z/X** shift octaves and **Esc** silences notes and echoes.
+- Use **Left/Right** to browse eight patches. Drag or scroll a knob to adjust it, hold **Shift** for fine control, or double-click to restore the patch value.
+
+### Wet Show
+
+[Wet Show](wet_show.js) simulates a 1960s liquid light show with oil and dye between glass plates. It runs on WebGPU and generates the projection without any media files.
+
+```sh
+mgfx run wet_show.js --width 1280 --height 720 --watch
+```
+
+Press **1–4** to switch plates. Try **3** (Squeeze) to see the blue drops merge and stretch apart. Click to pour ink or drag to stir. **Tab** opens the controls for colours, viscosity, surface tension and coalescence. Close the panel with **Tab** to stir again.
+
+### Helio-6 widget example
+
+[Helio-6](helio_6.js) is a playable six-voice synth with a panel inspired by Roland instruments of the late 1970s and early 1980s.
+
+![Helio-6 with a note held, the live scope and stereo output meters](screenshots/helio_6.jpg)
+
+```sh
+mgfx run helio_6.js --watch
+```
+
+Press **I** and point at a control to inspect its native bounds, factory, tag, name and parameter value. Press **I** again to hide the inspector. In the source, start at `buildPanel()`. It uses all nine `mgfx.root` factories for vector and SVG knobs, sliders, switches, buttons, a scope, a spectrum, LED meters and a history display. Canvas 2D draws the panel, keycaps, keyboard and X-Y pad.
+
+- **Play** with the mouse or `A W S E D F T G Y H U J K O L P ;`. Shift octaves with **Z/X**. **Esc** releases held notes.
+- **Edit** by dragging knobs vertically or moving the faders. Hold **Shift** for fine knob adjustments. Drag the X-Y pad to move cutoff and resonance together.
+- **Recall** a patch with **1–8** or click the patch number to browse by name. Click the name to edit it and press **Enter**. **Write** followed by a slot stores the sound for this session. **Init** loads a starting sound.
+- **Sequence** a held chord with **Arp**. Drag the bars to set velocity and click the numbered steps to toggle their gates. **Hold** latches the notes.
+
+The scope previews the oscillator mix at rest. In the window, playing a note starts the audio engine and feeds the monitor and meters. `mgfx render` runs the GUI silently.
 
 ## Exporting
 
