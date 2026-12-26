@@ -1,0 +1,58 @@
+name: Web demos
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md', 'guides/**']
+  pull_request:
+    paths-ignore: ['**/*.md', 'guides/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demos-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    # The Apple silicon CLI includes the web runtime and needs no extra libraries.
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install MGFX and esbuild
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -o mgfx.tar.gz https://github.com/olilarkin/mgfx/releases/download/v0.0.3/mgfx-cli-mac-ARM64.tar.gz
+          echo '18e4cedb65ec496c8e3b2738583fc8e0656d2c2855d707722a27dbaefafd436e  mgfx.tar.gz' | shasum -a 256 -c -
+          tar -xzf mgfx.tar.gz
+          echo "$RUNNER_TEMP/mgfx-cli-mac-ARM64" >> "$GITHUB_PATH"
+          npm install --prefix tools --ignore-scripts --no-audit --no-fund esbuild@0.28.2
+          echo "$RUNNER_TEMP/tools/node_modules/.bin" >> "$GITHUB_PATH"
+
+      - name: Build gallery and demos
+        run: python3 web/build.py
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment
