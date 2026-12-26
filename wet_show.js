@@ -127,18 +127,24 @@ canvas.addEventListener("keydown", e => {
     if (k === "tab") panel = !panel;
 });
 // Gravity along the plate, in g: x to the right and y down the picture. The
-// first reading counts as level, so the laptop need not lie flat to begin with.
-let level = null;
+// first reading counts as level, so the device need not lie flat to begin with.
+let level = null, turned = 0;
 const pull = [0,0], lean = [0,0];
 window.addEventListener("devicemotion", e => {
     const a = e.accelerationIncludingGravity;
     if (a?.x == null) return;  // no sensor
-    // The sensor reports the reaction to gravity, with y towards the hinge.
-    const now = [-a.x/9.80665, a.y/9.80665];
+    // The sensor reports the reaction to gravity, with y towards the hinge of a
+    // laptop or the top of a phone. A phone can turn the picture against it.
+    const angle = globalThis.screen?.orientation?.angle ?? 0;
+    if (angle !== turned) level = null;
+    turned = angle;
+    const c = Math.cos(angle*Math.PI/180), s = Math.sin(angle*Math.PI/180);
+    const now = [(a.y*s-a.x*c)/9.80665, (a.x*s+a.y*c)/9.80665];
     level ??= now;
     pull[0] = now[0]-level[0];
     pull[1] = now[1]-level[1];
 });
+globalThis.DeviceMotionEvent?.requestPermission();  // an iPhone asks at the first tap
 function viewport() {
     const aspect = canvas.width / Math.max(canvas.height, 1);
     const height = Math.min(1, 1.92 / aspect) / zoom.value;
