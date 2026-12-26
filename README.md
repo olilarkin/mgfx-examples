@@ -4,12 +4,13 @@ JavaScript and TypeScript sketches for [MGFX](https://github.com/olilarkin/mgfx)
 
 | | | |
 | :---: | :---: | :---: |
-| ![Lantern](screenshots/lantern.jpg)<br>Lantern | ![Mycelium ball](screenshots/mycelium_ball.jpg)<br>Mycelium ball | ![Pelagia](screenshots/pelagia.jpg)<br>Pelagia |
-| ![Pinboard](screenshots/pinboard.jpg)<br>Pinboard | ![Pool Synth](screenshots/pool_synth.jpg)<br>Pool Synth | ![Turnstone](screenshots/turnstone.jpg)<br>Turnstone |
-| ![Mycelium](screenshots/mycelium.jpg)<br>Mycelium | ![In Bloom](screenshots/bloom.jpg)<br>In Bloom | ![Koi pond](screenshots/koi.jpg)<br>Koi pond |
-| ![The Long Way Up](screenshots/escher.jpg)<br>The Long Way Up | ![Spiral](screenshots/sketch.jpg)<br>Spiral | ![Alpacalypse](screenshots/alpaca_tunnel.jpg)<br>Alpacalypse |
-| ![Sample Accurate](screenshots/sample_accurate.jpg)<br>Sample Accurate | ![Kaleidoscope](screenshots/kaleidoscope.jpg)<br>Kaleidoscope | ![Wet Show](screenshots/wet_show.jpg)<br>[Wet Show](wet_show.js) |
-| ![Jelly](screenshots/jelly.jpg)<br>[Jelly](jelly.js) | ![OS-72 oscilloscope showing a green Lissajous figure](screenshots/oscilloscope.jpg)<br>[OS-72 oscilloscope](oscilloscope.js) | |
+| [![Lantern](screenshots/lantern.jpg)](lantern.js)<br>[Lantern](lantern.js) | [![Mycelium ball](screenshots/mycelium_ball.jpg)](mycelium_ball.js)<br>[Mycelium ball](mycelium_ball.js) | [![Pelagia](screenshots/pelagia.jpg)](pelagia.js)<br>[Pelagia](pelagia.js) |
+| [![Pinboard](screenshots/pinboard.jpg)](pinboard.js)<br>[Pinboard](pinboard.js) | [![Pool Synth](screenshots/pool_synth.jpg)](pool_synth.js)<br>[Pool Synth](pool_synth.js) | [![Turnstone](screenshots/turnstone.jpg)](turnstone.js)<br>[Turnstone](turnstone.js) |
+| [![Mycelium](screenshots/mycelium.jpg)](typescript/mycelium/main.ts)<br>[Mycelium](typescript/mycelium/main.ts) | [![In Bloom](screenshots/bloom.jpg)](typescript/bloom.ts)<br>[In Bloom](typescript/bloom.ts) | [![Koi pond](screenshots/koi.jpg)](typescript/koi.ts)<br>[Koi pond](typescript/koi.ts) |
+| [![The Long Way Up](screenshots/escher.jpg)](typescript/escher.ts)<br>[The Long Way Up](typescript/escher.ts) | [![Spiral](screenshots/sketch.jpg)](typescript/sketch.ts)<br>[Spiral](typescript/sketch.ts) | [![Alpacalypse](screenshots/alpaca_tunnel.jpg)](alpaca_tunnel.js)<br>[Alpacalypse](alpaca_tunnel.js) |
+| [![Sample Accurate](screenshots/sample_accurate.jpg)](sample_accurate.js)<br>[Sample Accurate](sample_accurate.js) | [![Kaleidoscope](screenshots/kaleidoscope.jpg)](kaleidoscope.js)<br>[Kaleidoscope](kaleidoscope.js) | [![Wet Show](screenshots/wet_show.jpg)](wet_show.js)<br>[Wet Show](wet_show.js) |
+| [![Jelly](screenshots/jelly.jpg)](jelly.js)<br>[Jelly](jelly.js) | [![OS-72 oscilloscope](screenshots/oscilloscope.jpg)](oscilloscope.js)<br>[OS-72 oscilloscope](oscilloscope.js) | [![Helio-6](screenshots/helio_6.jpg)](helio_6.js)<br>[Helio-6](helio_6.js) |
+| [![Op Art](screenshots/opart_demo.jpg)](opart_demo.js)<br>[Op Art](opart_demo.js) | [![Image cube](screenshots/image_cube.jpg)](image_cube.js)<br>[Image cube](image_cube.js) | [![Triangle](screenshots/triangle.jpg)](triangle.js)<br>[Triangle](triangle.js) |
 
 ## Running
 
@@ -31,67 +32,31 @@ TypeScript sketches also need [esbuild](https://esbuild.github.io) on your PATH 
 
 Add `--watch` to reload when you save the script, or `--fullscreen` to fill the screen. `mgfx run --help` lists the other options.
 
-### Jelly
+## Examples
 
-[Jelly](jelly.js) is a 25-voice synth with a stretchable WebGPU panel and a stereo Web Audio engine. Press **Space** to turn on Hold, play a chord, then drag the pink case sideways to bend the pitch or vertically to change the brightness. Let go to hear the chord spring back into tune.
-
-- Play with the mouse or `A W S E D F T G Y H U J K O L P ; '`. **Z/X** shift octaves and **Esc** silences notes and echoes.
-- Use **Left/Right** to browse eight patches. Drag or scroll a knob to adjust it, hold **Shift** for fine control, or double-click to restore the patch value.
-
-### OS-72 oscilloscope
-
-[OS-72](oscilloscope.js) opens in X–Y mode with two sine waves at a 3:2 frequency ratio. Turn **CH 2 RATIO** to change the Lissajous figure, or select **DUAL** to see the waves separately. Try **FM** with **PERSIST** turned up to leave a phosphor trail.
-
-```sh
-mgfx run oscilloscope.js --watch
-```
-
-Use the **LINES / PARTICLES** switch below the vents or press **P** to change the trace. Both modes use at least 256 samples per channel per sweep. Press **Space** or click the glass to freeze the capture and compare both renderers on the same signal.
-
-Particle mode places 4,096 glowing dots along the trace. They brighten where the beam moves slowly. Turn **JITTER** fully counterclockwise for a clean trace or clockwise to scatter the dots. The range is 0.0000–0.0200 and the default is 0.0020.
-
-The knobs, pushbuttons and trace switch use native MGFX widgets. Drag a knob vertically, click a scale marking or scroll over it. Use **Tab** to move focus, the arrow keys to adjust a knob and **Enter** to activate a button or switch. **1–4** select CH 1, CH 2, DUAL and X–Y. **G** toggles the grid, **T** toggles rising-edge triggering and **R** resets the scope.
-
-Press **POWER** to stop capture. The last trace collapses into a horizontal line, then a fading green dot. Press it again to resume, even during the fade.
-
-The test signals are silent. **MIC** uses the default microphone for CH 1 in a Web Audio build and keeps a sine reference on CH 2. Select a test signal or switch off the scope to release the microphone. The voltage scale treats full-scale audio as 1 V.
-
-To package the sketch, include the panel artwork with `mgfx compile oscilloscope.js --include images/oscilloscope.jpg -o oscilloscope`.
-
-### Wet Show
-
-[Wet Show](wet_show.js) simulates a 1960s liquid light show with oil and dye between glass plates. It runs on WebGPU and generates the projection without any media files.
-
-```sh
-mgfx run wet_show.js --width 1280 --height 720 --watch
-```
-
-Press **1–4** to switch plates. Try **3** (Squeeze) to see the blue drops merge and stretch apart. Click to pour ink or drag to stir. **Tab** opens the controls for colours, viscosity, surface tension and coalescence. Close the panel with **Tab** to stir again.
-
-On an Apple silicon MacBook with a motion sensor, tilt the laptop and the liquid runs downhill. The position it starts in counts as level. Press **L** to take a new one, and set **Tilt** in the controls to change how strongly it reacts.
-
-It also works on a phone or tablet: `mgfx compile wet_show.js --web -o site` makes a page for a browser with WebGPU. Put it on an HTTPS server. An iPhone asks for permission to use motion at the first tap. Turning the screen takes a new level.
-
-The rounded border is a tank that holds the liquid and the drops in, so the drops gather at the low side when you tilt. Press **T** or clear **Tank** in the controls to let the liquid flow past the edge instead. Switching it starts the plate again.
-
-### Helio-6 widget example
-
-[Helio-6](helio_6.js) is a playable six-voice synth with a panel inspired by Roland instruments of the late 1970s and early 1980s.
-
-![Helio-6 with a note held, the live scope and stereo output meters](screenshots/helio_6.jpg)
-
-```sh
-mgfx run helio_6.js --watch
-```
-
-Press **I** and point at a control to inspect its native bounds, factory, tag, name and parameter value. Press **I** again to hide the inspector. In the source, start at `buildPanel()`. It uses all nine `mgfx.root` factories for vector and SVG knobs, sliders, switches, buttons, a scope, a spectrum, LED meters and a history display. Canvas 2D draws the panel, keycaps, keyboard and X-Y pad.
-
-- **Play** with the mouse or `A W S E D F T G Y H U J K O L P ;`. Shift octaves with **Z/X**. **Esc** releases held notes.
-- **Edit** by dragging knobs vertically or moving the faders. Hold **Shift** for fine knob adjustments. Drag the X-Y pad to move cutoff and resonance together.
-- **Recall** a patch with **1–8** or click the patch number to browse by name. Click the name to edit it and press **Enter**. **Write** followed by a slot stores the sound for this session. **Init** loads a starting sound.
-- **Sequence** a held chord with **Arp**. Drag the bars to set velocity and click the numbered steps to toggle their gates. **Hold** latches the notes.
-
-The scope previews the oscillator mix at rest. In the window, playing a note starts the audio engine and feeds the monitor and meters. `mgfx render` runs the GUI silently.
+| Example | About | Controls |
+| :--- | :--- | :--- |
+| [Lantern](lantern.js) | A light inside a carved brass shell throws patterns around a domed hall. | Drag to orbit, scroll to zoom, click to drop water or change the carving. **1–5** choose a carving, **A** toggles automatic changes, **Space** stops the lantern, **Tab** shows the sliders. |
+| [Mycelium ball](mycelium_ball.js) | A million slime mould agents grow a living sculpture in 3D. | Drag to orbit, scroll to zoom, right-drag or **Shift**-drag to burn a hole. **1–4** choose a shape, **Space** mutates, **A** toggles automatic changes, **R** restarts, **Tab** shows the sliders. |
+| [Pelagia](pelagia.js) | A bloom of luminous jellyfish with tentacles simulated on the GPU. | Drag to turn the nearest jellyfish, scroll to zoom, click to send a pulse. **1–3** change the pigments, **Space** pauses, **R** resets the view, **Tab** shows the sliders. |
+| [Pinboard](pinboard.js) | A kinetic sculpture of 25,600 porcelain pins on springs, with rolling chrome balls. | Move to press the pins, click for a shock wave, drag to orbit, scroll to zoom. **1–5** choose a program, **A** toggles automatic changes, **B** drops the balls, **Tab** shows the sliders. |
+| [Pool Synth](pool_synth.js) | A wave terrain synth that reads its waveforms from the surface of a swimming pool. | Play with `A W S E D F …`; **Z/X** shift octaves. Drag the water to make waves or elsewhere to orbit, scroll to zoom. **Space** toggles autoplay, **C** calms the water, **Tab** shows the sliders. |
+| [Turnstone](turnstone.js) | A four-voice synth and step sequencer modelled in 3D. | Play with `A W S E D …`; **Z/X** shift octaves. Drag knobs, click pads to switch steps, drag elsewhere to orbit, scroll to zoom. **Space** starts the sequence, **R** resets the view. |
+| [Mycelium](typescript/mycelium/main.ts) | Two million slime mould agents grow into the words you type, with a generative score. | Type a word, **Esc** clears it. Drag to stir, **1–5** choose a scene, **Tab** shows the sliders. |
+| [In Bloom](typescript/bloom.ts) | A 25-second type specimen with petals made of commas and orbiting ampersands. | Drag to scrub. **1–5** jump to a scene, **Space** pauses. |
+| [Koi pond](typescript/koi.ts) | Koi steer around a pond on animated Bézier paths. | Click to attract the fish, drag to move the ripple. **Space** pauses. |
+| [The Long Way Up](typescript/escher.ts) | A red-cloaked walker climbs an endless Escher-inspired staircase. | Drag to scrub. **Space** pauses, **R** reverses. |
+| [Spiral](typescript/sketch.ts) | A short introduction to gradients, events and animation. | Move the pointer to bend the spiral. **Space** reverses it. |
+| [Alpacalypse](alpaca_tunnel.js) | A high-speed psychedelic tunnel shooter with alpacas. | **Left/Right** or **A/D** swing around the tunnel, **Space** or **B** fires a spit bomb. **Enter** starts, **P** pauses, **F1** toggles post-processing. |
+| [Sample Accurate](sample_accurate.js) | A 78-second piece for sound and picture made of individually scheduled clicks. | **Space** plays or stops, **1–6** jump to a part, **Q** rounds starts to 128 samples, **P** shows the sliders, **Esc** quits. |
+| [Kaleidoscope](kaleidoscope.js) | A psychedelic kaleidoscope in a single SkSL shader. | Click or press **Space** to change palette, scroll to zoom. **1–9** set the segments, **M** toggles the mirror, **Q/A** change the rotation speed. |
+| [Wet Show](wet_show.js) | A 1960s liquid light show with oil and dye between glass plates. | Click to pour ink, drag to stir, tilt a laptop with a motion sensor to make it run. **1–4** switch plates, **T** toggles the tank, **Tab** shows the controls. [Guide](guides/wet_show.md) |
+| [Jelly](jelly.js) | A 25-voice synth with a stretchable panel. | Play with `A W S E D F …`; **Z/X** shift octaves. Drag the case to bend the sound. **Space** toggles Hold, **Left/Right** change patch, **Esc** silences it. [Guide](guides/jelly.md) |
+| [OS-72 oscilloscope](oscilloscope.js) | A dual-trace oscilloscope with test signals and a microphone input. | Drag or scroll the knobs. **1–4** select a view, **P** switches lines and particles, **Space** freezes the capture, **G** toggles the grid, **T** the trigger, **R** resets. [Guide](guides/oscilloscope.md) |
+| [Helio-6](helio_6.js) | A six-voice synth with an arpeggiator, built from native MGFX widgets. | Play with `A W S E D F …`; **Z/X** shift octaves. **1–8** recall a patch, **I** inspects the widgets, **Esc** releases held notes. [Guide](guides/helio_6.md) |
+| [Op Art](opart_demo.js) | Five moving optical patterns in the spirit of Bridget Riley and Victor Vasarely. | Move the mouse to steer the pattern. **1–5** choose a movement, **C** toggles colour, **A** toggles auto-cycle, **Space** pauses, **H** hides the labels. |
+| [Image cube](image_cube.js) | A spinning WebGPU cube that shows two ways to load an image as a texture. | None. |
+| [Triangle](triangle.js) | The smallest WebGPU example: one red triangle. | None. |
 
 ## Exporting
 
