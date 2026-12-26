@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>MGFX Examples social preview</title>
+<link rel="icon" href="wave.svg">
+<!-- Capture at 1200 × 630 CSS pixels, scale 1, to refresh social.jpg. -->
+<style>
+  body {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    width: 1200px;
+    height: 630px;
+    background: #101113;
+    color: #fcfcfd;
+    font-family: system-ui, sans-serif;
+    transform: rotate(3deg);
+  }
+  section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 0 -36px;
+  }
+  section img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+  section:first-of-type { margin-top: -37px; }
+  section:first-of-type img { object-position: center 34%; }
+  section:last-of-type img { object-position: center 75%; }
+  h1 {
+    height: 184px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 19px;
+    font-size: 66px;
+    font-weight: 500;
+    letter-spacing: -.025em;
+  }
+  strong { font-size: 1.2em; font-weight: 715; letter-spacing: -.019em; transform: translateY(-3px); }
+</style>
+<section>
+  <img src="../screenshots/lantern.jpg" alt="Lantern">
+  <img src="../screenshots/turnstone.jpg" alt="Turnstone">
+  <img src="../screenshots/pelagia.jpg" alt="Pelagia">
+</section>
+<h1><img src="wave.svg" width="92" alt=""><strong>mgfx</strong> Examples</h1>
+<section>
+  <img src="../screenshots/wet_show.jpg" alt="Wet Show">
+  <img src="../screenshots/oscilloscope.jpg" alt="OS-72 oscilloscope">
+  <img src="../screenshots/pinboard.jpg" alt="Pinboard">
+</section>
+</html>
