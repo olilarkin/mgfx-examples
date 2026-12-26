@@ -11,8 +11,9 @@ JavaScript and TypeScript sketches for [MGFX](https://github.com/olilarkin/mgfx)
 | [![Sample Accurate](screenshots/sample_accurate.jpg)](sample_accurate.js)<br>[Sample Accurate](sample_accurate.js) | [![Kaleidoscope](screenshots/kaleidoscope.jpg)](kaleidoscope.js)<br>[Kaleidoscope](kaleidoscope.js) | [![Wet Show](screenshots/wet_show.jpg)](wet_show.js)<br>[Wet Show](wet_show.js) |
 | [![Jelly](screenshots/jelly.jpg)](jelly.js)<br>[Jelly](jelly.js) | [![OS-72 oscilloscope](screenshots/oscilloscope.jpg)](oscilloscope.js)<br>[OS-72 oscilloscope](oscilloscope.js) | [![Helio-6](screenshots/helio_6.jpg)](helio_6.js)<br>[Helio-6](helio_6.js) |
 | [![Op Art](screenshots/opart_demo.jpg)](opart_demo.js)<br>[Op Art](opart_demo.js) | [![Image cube](screenshots/image_cube.jpg)](image_cube.js)<br>[Image cube](image_cube.js) | [![Triangle](screenshots/triangle.jpg)](triangle.js)<br>[Triangle](triangle.js) |
+| [![Guitar tuner](screenshots/guitar_tuner.jpg)](guitar_tuner.js)<br>[Guitar tuner](guitar_tuner.js) | | |
 
-Some sketches have a guide to their controls: [Wet Show](guides/wet_show.md), [Jelly](guides/jelly.md), [OS-72 oscilloscope](guides/oscilloscope.md) and [Helio-6](guides/helio_6.md).
+Some sketches have a guide to their controls: [Wet Show](guides/wet_show.md), [Jelly](guides/jelly.md), [OS-72 oscilloscope](guides/oscilloscope.md), [Helio-6](guides/helio_6.md) and [Guitar tuner](guides/guitar_tuner.md).
 
 ## Running
 
