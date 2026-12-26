@@ -38,7 +38,7 @@ Add `--watch` to reload when you save the script, or `--fullscreen` to fill the 
 
 ### Building the web gallery
 
-The [Web demos workflow](.github/workflows/demos.yml) checks pull requests and publishes changes on `main` to GitHub Pages. All demos share one compressed, content-addressed MGFX runtime. The gallery itself loads only the previews.
+The [Web demos workflow](.github/workflows/demos.yml) checks pull requests and publishes changes on `main` to GitHub Pages. The gallery asks the browser to prefetch the small HTML pages for visible demos unless Data Saver is on. Opening a demo loads its files alongside the compressed MGFX runtime, which all demos share.
 
 With Git, Python 3, a web-enabled MGFX CLI and esbuild on your PATH, run these commands from the repository root. Open [localhost:8000](http://localhost:8000/) to try the result.
 
