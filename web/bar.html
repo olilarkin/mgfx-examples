@@ -10,7 +10,7 @@
   @media (max-width: 480px) { nav { font-size: 12px; gap: 10px; padding: 0 10px; } }
 </style>
 <nav>
-  <a href="../">← Examples</a>
+  <a id="examples" href="../">← Examples</a>
   <strong>@TITLE@</strong>
   <a href="@SOURCE@">Source ↗</a>
   <button type="button" aria-label="Full screen" title="Full screen" hidden>
@@ -20,6 +20,25 @@
   </button>
 </nav>
 <script type="module">
+  const examples = document.getElementById("examples");
+  examples.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||
+        event.altKey || event.shiftKey) return;
+
+    // Only go back to a confirmed gallery entry in this tab. A new tab can
+    // have the gallery as its referrer without having it in its history.
+    const nav = window.navigation;
+    if (!nav?.currentEntry) return;
+    const previous = nav.entries()[nav.currentEntry.index - 1]?.url;
+    if (!previous) return;
+    const url = new URL(previous);
+    if (url.origin !== examples.origin ||
+        url.pathname.replace(/\/index\.html$/, "/") !== examples.pathname) return;
+
+    event.preventDefault();
+    history.back();
+  });
+
   const button = document.querySelector("nav button");
   button.hidden = !document.fullscreenEnabled;
   button.onclick = () => document.getElementById("stage").requestFullscreen();
