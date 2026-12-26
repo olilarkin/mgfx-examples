@@ -2,15 +2,17 @@
 
 JavaScript and TypeScript sketches for [MGFX](https://github.com/olilarkin/mgfx), a graphics framework for audiovisual artworks, games and audio plugin interfaces.
 
+[Open the web gallery](https://olilarkin.github.io/mgfx-examples/) in a browser with WebGPU. Click a screenshot to run that demo or its title to read the source. Click or press a key in a demo to enable audio.
+
 | | | |
 | :---: | :---: | :---: |
-| [![Lantern](screenshots/lantern.jpg)](lantern.js)<br>[Lantern](lantern.js) | [![Mycelium ball](screenshots/mycelium_ball.jpg)](mycelium_ball.js)<br>[Mycelium ball](mycelium_ball.js) | [![Pelagia](screenshots/pelagia.jpg)](pelagia.js)<br>[Pelagia](pelagia.js) |
-| [![Pinboard](screenshots/pinboard.jpg)](pinboard.js)<br>[Pinboard](pinboard.js) | [![Pool Synth](screenshots/pool_synth.jpg)](pool_synth.js)<br>[Pool Synth](pool_synth.js) | [![Turnstone](screenshots/turnstone.jpg)](turnstone.js)<br>[Turnstone](turnstone.js) |
-| [![Mycelium](screenshots/mycelium.jpg)](typescript/mycelium/main.ts)<br>[Mycelium](typescript/mycelium/main.ts) | [![In Bloom](screenshots/bloom.jpg)](typescript/bloom.ts)<br>[In Bloom](typescript/bloom.ts) | [![Koi pond](screenshots/koi.jpg)](typescript/koi.ts)<br>[Koi pond](typescript/koi.ts) |
-| [![The Long Way Up](screenshots/escher.jpg)](typescript/escher.ts)<br>[The Long Way Up](typescript/escher.ts) | [![Spiral](screenshots/sketch.jpg)](typescript/sketch.ts)<br>[Spiral](typescript/sketch.ts) | [![Alpacalypse](screenshots/alpaca_tunnel.jpg)](alpaca_tunnel.js)<br>[Alpacalypse](alpaca_tunnel.js) |
-| [![Sample Accurate](screenshots/sample_accurate.jpg)](sample_accurate.js)<br>[Sample Accurate](sample_accurate.js) | [![Kaleidoscope](screenshots/kaleidoscope.jpg)](kaleidoscope.js)<br>[Kaleidoscope](kaleidoscope.js) | [![Wet Show](screenshots/wet_show.jpg)](wet_show.js)<br>[Wet Show](wet_show.js) |
-| [![Jelly](screenshots/jelly.jpg)](jelly.js)<br>[Jelly](jelly.js) | [![OS-72 oscilloscope](screenshots/oscilloscope.jpg)](oscilloscope.js)<br>[OS-72 oscilloscope](oscilloscope.js) | [![Helio-6](screenshots/helio_6.jpg)](helio_6.js)<br>[Helio-6](helio_6.js) |
-| [![Op Art](screenshots/opart_demo.jpg)](opart_demo.js)<br>[Op Art](opart_demo.js) | [![Image cube](screenshots/image_cube.jpg)](image_cube.js)<br>[Image cube](image_cube.js) | [![Triangle](screenshots/triangle.jpg)](triangle.js)<br>[Triangle](triangle.js) |
+| [![Lantern](screenshots/lantern.jpg)](https://olilarkin.github.io/mgfx-examples/lantern/)<br>[Lantern](lantern.js) | [![Mycelium ball](screenshots/mycelium_ball.jpg)](https://olilarkin.github.io/mgfx-examples/mycelium_ball/)<br>[Mycelium ball](mycelium_ball.js) | [![Pelagia](screenshots/pelagia.jpg)](https://olilarkin.github.io/mgfx-examples/pelagia/)<br>[Pelagia](pelagia.js) |
+| [![Pinboard](screenshots/pinboard.jpg)](https://olilarkin.github.io/mgfx-examples/pinboard/)<br>[Pinboard](pinboard.js) | [![Pool Synth](screenshots/pool_synth.jpg)](https://olilarkin.github.io/mgfx-examples/pool_synth/)<br>[Pool Synth](pool_synth.js) | [![Turnstone](screenshots/turnstone.jpg)](https://olilarkin.github.io/mgfx-examples/turnstone/)<br>[Turnstone](turnstone.js) |
+| [![Mycelium](screenshots/mycelium.jpg)](https://olilarkin.github.io/mgfx-examples/mycelium/)<br>[Mycelium](typescript/mycelium/main.ts) | [![In Bloom](screenshots/bloom.jpg)](https://olilarkin.github.io/mgfx-examples/bloom/)<br>[In Bloom](typescript/bloom.ts) | [![Koi pond](screenshots/koi.jpg)](https://olilarkin.github.io/mgfx-examples/koi/)<br>[Koi pond](typescript/koi.ts) |
+| [![The Long Way Up](screenshots/escher.jpg)](https://olilarkin.github.io/mgfx-examples/escher/)<br>[The Long Way Up](typescript/escher.ts) | [![Spiral](screenshots/sketch.jpg)](https://olilarkin.github.io/mgfx-examples/sketch/)<br>[Spiral](typescript/sketch.ts) | [![Alpacalypse](screenshots/alpaca_tunnel.jpg)](https://olilarkin.github.io/mgfx-examples/alpaca_tunnel/)<br>[Alpacalypse](alpaca_tunnel.js) |
+| [![Sample Accurate](screenshots/sample_accurate.jpg)](https://olilarkin.github.io/mgfx-examples/sample_accurate/)<br>[Sample Accurate](sample_accurate.js) | [![Kaleidoscope](screenshots/kaleidoscope.jpg)](https://olilarkin.github.io/mgfx-examples/kaleidoscope/)<br>[Kaleidoscope](kaleidoscope.js) | [![Wet Show](screenshots/wet_show.jpg)](https://olilarkin.github.io/mgfx-examples/wet_show/)<br>[Wet Show](wet_show.js) |
+| [![Jelly](screenshots/jelly.jpg)](https://olilarkin.github.io/mgfx-examples/jelly/)<br>[Jelly](jelly.js) | [![OS-72 oscilloscope](screenshots/oscilloscope.jpg)](https://olilarkin.github.io/mgfx-examples/oscilloscope/)<br>[OS-72 oscilloscope](oscilloscope.js) | [![Helio-6](screenshots/helio_6.jpg)](https://olilarkin.github.io/mgfx-examples/helio_6/)<br>[Helio-6](helio_6.js) |
+| [![Op Art](screenshots/opart_demo.jpg)](https://olilarkin.github.io/mgfx-examples/opart_demo/)<br>[Op Art](opart_demo.js) | [![Image cube](screenshots/image_cube.jpg)](https://olilarkin.github.io/mgfx-examples/image_cube/)<br>[Image cube](image_cube.js) | [![Triangle](screenshots/triangle.jpg)](https://olilarkin.github.io/mgfx-examples/triangle/)<br>[Triangle](triangle.js) |
 | [![Guitar tuner](screenshots/guitar_tuner.jpg)](guitar_tuner.js)<br>[Guitar tuner](guitar_tuner.js) | | |
 
 Some sketches have a guide to their controls: [Wet Show](guides/wet_show.md), [Jelly](guides/jelly.md), [OS-72 oscilloscope](guides/oscilloscope.md), [Helio-6](guides/helio_6.md) and [Guitar tuner](guides/guitar_tuner.md).
@@ -34,6 +36,19 @@ mgfx run typescript/koi.ts --width 960 --height 640
 TypeScript sketches also need [esbuild](https://esbuild.github.io) on your PATH (`brew install esbuild`).
 
 Add `--watch` to reload when you save the script, or `--fullscreen` to fill the screen. `mgfx run --help` lists the other options.
+
+### Building the web gallery
+
+The [Web demos workflow](.github/workflows/demos.yml) checks pull requests and publishes changes on `main` to GitHub Pages. The gallery asks the browser to prefetch the small HTML pages for visible demos unless Data Saver is on. Opening a demo loads its files alongside the compressed MGFX runtime, which all demos share.
+
+With Git, Python 3, a web-enabled MGFX CLI and esbuild on your PATH, run these commands from the repository root. Open [localhost:8000](http://localhost:8000/) to try the result.
+
+```sh
+python3 web/build.py
+python3 -m http.server --directory _site
+```
+
+The build finds tracked `*.js` files at the root, `typescript/*.ts` and `typescript/*/main.ts`. Each demo uses the file name without its extension, or the parent folder for `main.ts`. Add a matching `screenshots/<name>.jpg` for the preview. The build includes literal `images/` and `sounds/` paths in the entry script, including those with a `res://` prefix.
 
 ## Exporting
 
