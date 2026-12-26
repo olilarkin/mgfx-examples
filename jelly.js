@@ -1,25 +1,27 @@
-// Jelly | WebGPU synthesizer control surface
+// Jelly | WebGPU + Web Audio synthesizer
 // mgfx run jelly.js --watch
-// Drag the dials vertically (Shift for fine adjustment), wheel, or double click to reset.
+// Drag a dial up/right or scroll to turn it. Shift for fine control, double-click to reset.
 // Play with the mouse or A W S E D F T G Y H U J K O L P ; '  |  Z/X shift octave.
-// Drag the jelly case to stretch it and release to let it bounce back.
-// Left/right change patch. Space toggles Hold. Esc clears notes. This UI is silent.
+// Stretch the case sideways to bend pitch, up/down to brighten/darken the sound.
+// Left/right change patch. Space toggles Hold. Esc clears notes and echoes.
 
 window.title = "Jelly";
 window.width = 1200;
 window.height = 760;
 
-const labels = ["Shape", "Attack", "Release", "Cutoff", "Resonance", "Echo"];
+const labels = ["Bounce", "Attack", "Release", "Tone", "Wobble", "Echo"];
 const patches = [
-    ["Bubblegum", .32, .16, .60, .76, .38, .52],
-    ["Peach Pop", .74, .03, .17, .85, .62, .28],
-    ["Sea Foam", .17, .57, .81, .43, .29, .72],
-    ["Grape Jam", .67, .33, .54, .24, .81, .17],
-    ["Lemonade", .55, .08, .43, .68, .69, .65],
-    ["Sugar Rush", .94, .09, .27, .88, .37, .46],
+    ["Bubblegum", .62, .16, .56, .56, .38, .43],
+    ["Peach Pop", .84, .03, .17, .77, .17, .22],
+    ["Sea Foam", .17, .67, .81, .43, .49, .72],
+    ["Grape Jam", .46, .25, .54, .24, .87, .17],
+    ["Lemonade", .35, .08, .43, .82, .54, .65],
+    ["Sugar Rush", .97, .09, .27, .95, .68, .34],
     ["Melon Dew", .23, .48, .67, .56, .17, .37],
-    ["Night Swim", .41, .70, .83, .31, .54, .86],
+    ["Night Swim", .08, .82, .92, .21, .56, .86],
 ];
+const attackTime = x => .003 * 2**(8*x);
+const releaseTime = x => .05 * 2**(6*x);
 const clamp = (x, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
 const knobX = i => 195 + 162 * i;
 const buttons = [[413, 148], [773, 148], [864, 146], [978, 146], [1056, 146]];
@@ -27,10 +29,12 @@ const whites = [0,2,4,5,7,9,11,12,14,16,17,19,21,23,24];
 const blacks = [1,3,-1,6,8,10,-1,13,15,-1,18,20,22,-1];
 const keyMap = "awsedftgyhujkolp;'";
 let patch = 0, octave = 0, hold = false, time = 0, phase = 0;
-const dials = patches[0].slice(1);
+const dials = patches[0].slice(1).map(value => ({
+    value, turn: {x: value, v: 0}, rim: {x: value, v: 0}, hot: 0,
+}));
 const held = new Set(), pitchBySource = new Map(), sustained = new Set();
 const motion = Array.from({length: 36}, () => ({x: 0, v: 0}));
-let hover = null, drag = null, lastClick = null, readout = -1, until = 0;
+let hover = null, drag = null, lastClick = null, fine = false, readout = -1, until = 0;
 // The base sticks to the table. The mass above it can lean, compress,
 // and stretch at the point where the user grabs the gel.
 const squash = {x: 0, v: 0}, lean = {x: 0, v: 0};
@@ -53,6 +57,13 @@ function settle(dt) {
     spring(lean, grabbing ? drag.dx*.30 : 0, 156, 7.4, dt);
     spring(pullX, grabbing ? drag.dx : 0, grabbing ? 590 : 305, grabbing ? 27 : 10, dt);
     spring(pullY, grabbing ? drag.dy + 9 : 0, grabbing ? 590 : 305, grabbing ? 27 : 10, dt);
+    // Follow the actual gel, including the spring-back after letting go.
+    const bend = Math.round(pullX.x*10)/270, pressure = -Math.round(pullY.x*10)/580;
+    if (bend !== lastBend || pressure !== lastPressure) {
+        synth?.port.postMessage({stretch: [bend, pressure]});
+        lastBend = bend;
+        lastPressure = pressure;
+    }
 }
 
 // Gradually stiffen long stretches so the case stays in the window.
@@ -92,8 +103,8 @@ function hit(x, y) {
         const [cx, cy] = buttons[i];
         if (Math.hypot(x - cx, y - cy) < 33) return {type: "button", i};
     }
-    for (let i = 0; i < 6; ++i)
-        if (Math.hypot(x - knobX(i), y - 284) < 59) return {type: "dial", i};
+    for (let i = 0; i < dials.length; ++i)
+        if (Math.hypot(x - knobX(i), y - 282) < 68) return {type: "dial", i};
     if (y >= 393 && y < 629 && x >= 117 && x < 1083) {
         const u = (x - 117) / 64.4;
         const black = blacks[Math.round(u) - 1];
@@ -109,8 +120,9 @@ function play(source, note) {
     if (old === note) return;
     if (old !== undefined && hold) sustained.add(old);
     pitchBySource.delete(source);
+    if (note !== undefined) pitchBySource.set(source, note);
+    sendKeys(note);
     if (note === undefined) return;
-    pitchBySource.set(source, note);
     motion[note].v = 18;
     const white = whites.indexOf(note);
     nudge(117 + 64.4 * (white >= 0 ? white + .5 : blacks.indexOf(note) + 1), .63);
@@ -121,21 +133,53 @@ function press(i) {
     nudge(buttons[i][0], 1);
     if (i < 2) {
         patch = (patch + (i ? 1 : -1) + patches.length) % patches.length;
-        dials.splice(0, 6, ...patches[patch].slice(1));
-        for (let k = 25; k < 31; k++) motion[k].v = 10;
+        for (let k = 0; k < dials.length; ++k) {
+            dials[k].value = patches[patch][1+k];
+            motion[25+k].v = 10;
+        }
+        lastClick = null;
         until = 0;
+        sendPatch();
     } else if (i < 4) {
         octave = clamp(octave + (i === 3 ? 1 : -1), -3, 3);
+        sendKeys();
     } else {
         hold = !hold;
         sustained.clear();
+        sendKeys();
     }
 }
 
-function adjust(i, value) {
-    dials[i] = clamp(value);
+function adjust(i, value, direct = false) {
+    const dial = dials[i];
+    dial.value = clamp(value);
+    if (direct) {
+        dial.turn.x = dial.value;
+        dial.turn.v = 0;
+    }
     readout = i;
     until = time + 1.1;
+    sendPatch();
+}
+
+function animateDial(i, pressed, over, dt) {
+    const dial = dials[i], cap = motion[25+i];
+    dial.hot += (Number(over || pressed) - dial.hot) * (1-Math.exp(-dt*19));
+    spring(cap, pressed ? .76 : -.19*dial.hot, pressed ? 660 : 395, pressed ? 21 : 12, dt);
+
+    // Drags set the pointer directly. Ease wheel steps, resets and patch
+    // changes, then let the softer rim trail and rebound independently.
+    spring(dial.turn, dial.value, 1156, 68, dt);
+    spring(dial.rim, dial.turn.x, 310, 13, dt);
+    const twist = Math.tanh(7*(dial.turn.x - dial.rim.x));
+    return [cap.x, dial.hot, dial.turn.x, twist];
+}
+
+function setHover(target) {
+    if (drag && drag.type !== "dial" && target?.type === "dial") target = null;
+    if (hover?.type !== target?.type)
+        setCursor(target?.type === "dial" ? "ns-resize" : "default");
+    hover = target;
 }
 
 function point(e) {
@@ -145,7 +189,9 @@ function point(e) {
 canvas.addEventListener("mousedown", e => {
     if (e.button !== 0) return;
     const [x, y] = point(e);
-    hover = hit(...rest(x, y));
+    setHover(hit(...rest(x, y)));
+    const previous = lastClick;
+    lastClick = null;
     if (!hover) {
         const [a,b] = rest(x,y);
         if (Math.hypot(Math.max(0, Math.abs(a-600)-450), Math.max(0, Math.abs(b-376)-236)) < 86) {
@@ -162,70 +208,275 @@ canvas.addEventListener("mousedown", e => {
     if (type === "button") press(i);
     if (type === "key") play("mouse", i);
     if (type === "dial") {
-        if (lastClick?.i === i && time - lastClick.at < .35) adjust(i, patches[patch][1 + i]);
-        lastClick = {i, at: time};
+        drag.at = performance.now();
+        drag.reset = previous?.i === i && drag.at - previous.at < 350 &&
+            Math.hypot(x-previous.x, y-previous.y) < 6;
         motion[25+i].v = 12;
-        nudge(x, .92);
-        adjust(i, dials[i]);
+        nudge(x, .42);
+        adjust(i, drag.reset ? patches[patch][1+i] : dials[i].value);
     }
 });
 canvas.addEventListener("mousemove", e => {
     const [x, y] = point(e);
-    hover = hit(...rest(x, y));
+    if (drag?.type === "dial") {
+        // Keep the grabbed dial hot even when the pointer crosses other controls.
+        if (!drag.moved && Math.hypot(x-drag.x, y-drag.y) < 2) return;
+        drag.moved = true;
+        const distance = drag.y - y + (x - drag.x) * .45;
+        adjust(drag.i, dials[drag.i].value + distance / (fine ? 800 : 160), true);
+        drag.x = x;
+        drag.y = y;
+        return;
+    }
     if (drag?.type === "case") {
         drag.dx = 54 * Math.tanh((x-drag.x)/72);
         drag.dy = 34 * Math.tanh((y-drag.y)/47);
-        hover = null;
+        return;
     }
+    setHover(hit(...rest(x, y)));
     if (drag?.type === "key") play("mouse", hover?.type === "key" ? hover.i : undefined);
-    if (drag?.type === "dial") {
-        const distance = drag.y - y + (x - drag.x) * .45;
-        if (distance) lastClick = null;
-        adjust(drag.i, dials[drag.i] + distance / (held.has("shift") ? 800 : 160));
-        drag.x = x;
-        drag.y = y;
-    }
 });
-canvas.addEventListener("mouseup", () => {
+canvas.addEventListener("mouseup", e => {
+    if (e.button !== 0) return;
+    if (drag?.type === "dial") {
+        if (!drag.moved && !drag.reset) lastClick = drag;
+        until = time + 1.1;
+    }
     play("mouse");
     drag = null;
+    setHover(hit(...rest(...point(e))));
 });
 canvas.addEventListener("wheel", e => {
-    const target = hit(...rest(...point(e)));
-    if (target?.type === "dial") adjust(target.i, dials[target.i] - Math.sign(e.deltaY) * .02);
+    if (drag || !e.deltaY) return;
+    setHover(hit(...rest(...point(e))));
+    if (hover?.type !== "dial") return;
+    lastClick = null;
+    const i = hover.i;
+    // MGFX reports fractional wheel steps, positive upwards.
+    const step = clamp(e.deltaY, -3, 3);
+    adjust(i, dials[i].value + step * (fine ? .004 : .02));
+    motion[25+i].v = Math.min(9, motion[25+i].v + 4*Math.abs(step));
 });
 canvas.addEventListener("keydown", e => {
     const k = e.key.toLowerCase();
+    fine = e.shiftKey || k === "shift";
     if (e.ctrlKey || e.metaKey || held.has(k)) return;
     held.add(k);
     const action = ["arrowleft","arrowright","z","x"," "].indexOf(k);
     if (action >= 0) press(action);
     if (k.length === 1 && keyMap.includes(k)) play(k, keyMap.indexOf(k));
     if (k === "escape") {
-        sustained.clear();
-        pitchBySource.clear();
+        silence();
         hold = false;
     }
 });
 canvas.addEventListener("keyup", e => {
     const k = e.key.toLowerCase();
+    fine = e.shiftKey;
     held.delete(k);
     play(k);
 });
 canvas.addEventListener("blur", () => {
-    drag = hover = null;
+    drag = lastClick = null;
+    fine = false;
+    setHover(null);
     held.clear();
+    silence();
+});
+
+function silence() {
     pitchBySource.clear();
     sustained.clear();
-});
+    synth?.port.postMessage({clear: true});
+}
+
+// One voice per key. The audio thread owns the springs and envelopes, so a
+// slow animation frame can't change the timing of a pluck or its release.
+const workletSource = `
+const tau = 2*Math.PI;
+class Jelly extends AudioWorkletProcessor {
+    constructor() {
+        super();
+        this.voices = Array.from({length: 25}, (_, i) => ({
+            hz: 440 * 2**((i-9)/12), pan: .17*Math.sin(i*2.4), gate: false,
+            age: 1, env: 0, phase: 0, skin: 0, step: 0, skinStep: 0, depth: 0, sheen: 0,
+        }));
+        this.left = new Float32Array(Math.round(.181*sampleRate));
+        this.right = new Float32Array(Math.round(.263*sampleRate));
+        this.l = this.r = this.dampL = this.dampR = this.echo = 0;
+        this.bend = this.pressure = 0;
+        this.port.onmessage = ({data}) => {
+            if (data.patch) this.patch = data.patch;
+            if (data.stretch) [this.bend, this.pressure] = data.stretch;
+            if (data.keys) {
+                for (let i = 0; i < this.voices.length; i++) {
+                    const v = this.voices[i];
+                    const down = data.keys.includes(i);
+                    if (down && (!v.gate || data.strike === i)) {
+                        v.age = v.lfo = 0;
+                        v.attacking = true;
+                    }
+                    if (down) v.octave = data.octave;
+                    v.gate = down;
+                }
+            }
+            if (data.clear) {
+                this.clearing = true;
+                for (const v of this.voices) { v.gate = false; v.age = 1; }
+            }
+        };
+    }
+
+    voice(v, left, right) {
+        const n = left.length, dt = n/sampleRate;
+        const {bounce, attack, release, tone, wobble} = this.patch;
+        const t = v.age;
+        v.age += dt;
+        let level = v.env;
+        if (this.clearing && !v.gate) level = 0;
+        else if (!v.gate && t >= .008) level *= Math.exp(-6*dt/release);
+        else if (v.attacking) {
+            level = Math.min(1, level + dt/attack);
+            if (level === 1) v.attacking = false;
+        } else {
+            const sustain = .32 + .32*attack/(attack+.06);
+            level += (sustain-level)*(1-Math.exp(-dt*9));
+        }
+        // The body scoops up from below the note, then settles in tune.
+        const spring = Math.exp(-t*(21-9*bounce))*Math.cos(tau*(7-2*bounce)*t);
+        const wave = Math.sin(v.lfo);
+        v.lfo = (v.lfo + tau*(3+2.7*wobble+v.pan)*dt) % tau;
+        const bend = this.bend - bounce*(6+6*bounce)*spring + .38*wobble*wobble*wave;
+        const hz = v.hz * 2**(v.octave + bend/12);
+        const speed = tau*hz/sampleRate;
+        const pop = Math.exp(-t*14);
+        const color = Math.max(0, Math.min(1, tone + this.pressure + .24*wobble*wave));
+        // A quicker, higher chirp from the skin settles just above the octave.
+        const sweep = 3 + 3*color;
+        const ratio = 2.003 + bounce*(sweep*pop - (sweep+.8)*Math.exp(-t*85));
+        const skinSpeed = Math.min(tau*.44, speed*ratio);
+        // Fade upper partials out as the fundamental approaches Nyquist.
+        const band = Math.max(0, Math.min(1, (sampleRate*.22/hz-1)*.62));
+        const depth = color*(.2 + 1.36*color + .7*pop)*band;
+        const sheen = (.16*color + pop*(.13 + .36*bounce + .2*color))*
+            Math.max(0, Math.min(1, (sampleRate*.44/(hz*ratio)-1)*2));
+
+        // Ramp all oscillator controls through the block, including retriggers.
+        let {phase, skin, step, skinStep, env, depth: index, sheen: bright} = v;
+        if (!env) { step = speed; skinStep = skinSpeed; }
+        const ds = (speed-step)/n, de = (level-env)/n, di = (depth-index)/n;
+        const dr = (skinSpeed-skinStep)/n, db = (sheen-bright)/n;
+        const pan = v.pan;
+        for (let i = 0; i < n; ++i) {
+            step += ds; env += de; index += di; skinStep += dr; bright += db;
+            phase += step; skin += skinStep;
+            if (phase >= tau) phase -= tau;
+            if (skin >= tau) skin -= tau;
+            const sine = Math.sin(phase);
+            const body = .32*sine + .68*Math.sin(phase + index*sine);
+            const rim = bright*Math.sin(skin);
+            left[i] += env*(body*(1-pan) + rim*(1+pan));
+            right[i] += env*(body*(1+pan) + rim*(1-pan));
+        }
+        v.phase = phase; v.skin = skin; v.step = speed; v.env = level;
+        v.skinStep = skinSpeed; v.depth = depth; v.sheen = sheen;
+    }
+
+    process(inputs, outputs) {
+        if (!this.patch) return true;
+        const left = outputs[0][0], right = outputs[0][1];
+        for (const v of this.voices) {
+            // Keep a short pluck even if a fast glissando crosses a key in one block.
+            if (v.gate || v.env > .00001 || v.age < .008) this.voice(v, left, right);
+        }
+        // A pair of unequal, cross-fed delays. Each repeat gets softer and darker.
+        let {l, r, dampL, dampR, echo} = this;
+        const wet = this.clearing ? 0 : this.patch.echo;
+        const slope = (wet-echo)/left.length;
+        for (let i = 0; i < left.length; ++i) {
+            echo += slope;
+            dampL += .34*(this.left[l]-dampL);
+            dampR += .34*(this.right[r]-dampR);
+            this.left[l] = left[i] + .63*echo*dampR;
+            this.right[r] = right[i] + .63*echo*dampL;
+            if (++l === this.left.length) l = 0;
+            if (++r === this.right.length) r = 0;
+            left[i] = .89*Math.tanh(.26*(left[i] + .53*echo*dampL));
+            right[i] = .89*Math.tanh(.26*(right[i] + .53*echo*dampR));
+        }
+        // Fade the last block first, then flush the feedback path completely.
+        if (this.clearing) {
+            this.left.fill(0); this.right.fill(0);
+            dampL = dampR = 0;
+            this.clearing = false;
+        }
+        this.l = l; this.r = r; this.dampL = dampL; this.dampR = dampR;
+        this.echo = wet;
+        return true;
+    }
+}
+registerProcessor("jelly", Jelly);
+`;
+
+let synth = null, analyser = null, lastBend = 0, lastPressure = 0;
+const samples = new Float32Array(1024);
+function sendKeys(strike) {
+    synth?.port.postMessage({keys: [...activeNotes()], octave, strike});
+}
+function sendPatch() {
+    if (!synth) return;
+    const [bounce, attack, release, tone, wobble, echo] = dials.map(d => d.value);
+    synth.port.postMessage({patch: {
+        bounce, attack: attackTime(attack), release: releaseTime(release), tone, wobble, echo,
+    }});
+}
+async function startAudio() {
+    const audio = new AudioContext();
+    const url = URL.createObjectURL(new Blob([workletSource], {type: "application/javascript"}));
+    try {
+        await audio.audioWorklet.addModule(url);
+        const node = new AudioWorkletNode(audio, "jelly", {numberOfInputs: 0, outputChannelCount: [2]});
+        const scope = audio.createAnalyser();
+        scope.fftSize = samples.length;
+        node.connect(scope);
+        scope.connect(audio.destination);
+        await audio.resume();
+        synth = node;
+        analyser = scope;
+        sendPatch();
+        sendKeys();
+        synth.port.postMessage({stretch: [lastBend, lastPressure]});
+    } catch (error) {
+        synth = analyser = null;
+        await audio.close();
+        throw error;
+    } finally {
+        URL.revokeObjectURL(url);
+    }
+}
+
+// Trigger at a rising zero crossing and show about two periods of the top note.
+function readScope(trace, note) {
+    analyser.getFloatTimeDomainData(samples);
+    const hz = 440 * 2**(octave + (note-9)/12);
+    const stride = Math.min(12, analyser.context.sampleRate/(32*hz));
+    let start = Math.floor(samples.length-2-74*stride);
+    while (start > 0 && !(samples[start] <= 0 && samples[start+1] > 0)) start--;
+    for (let i = 0; i <= 74; i++) {
+        const x = start+i*stride, j = Math.floor(x);
+        const y = samples[j]+(x-j)*(samples[j+1]-samples[j]);
+        trace[i] = -29*Math.tanh(7*y);
+    }
+}
 
 const shader = /* wgsl */ `
 struct State {
     frame: vec4f, // width, height, time, logical pixel size
     grip: vec4f, // contact point and stretch
     body: vec4f, // compression and lean
-    mode: vec4f,  // phase, activity, hold, patch
-    parts: array<vec4f, 36>, // spring travel, hover, control value, gate
+    mode: vec4f,  // phase, activity, hold, scope mix
+    parts: array<vec4f, 36>, // travel, hover, dial angle (0..1), dial twist
+    scope: array<vec4f, 19>,
 }
 @group(0) @binding(0) var<uniform> u: State;
 @vertex fn vs(@builtin(vertex_index) i: u32) -> @builtin(position) vec4f {
@@ -337,7 +588,7 @@ fn body(p: vec2f, world: vec2f) -> vec3f {
 }
 
 // A softbox catches the curved upper left shoulder of each dome.
-fn dome(c: vec3f, q: vec2f, pigment: vec3f, radius: f32, depth: f32, hot: f32) -> vec3f {
+fn dome(c: vec3f, q: vec2f, pigment: vec3f, radius: f32, depth: f32, hot: f32, turn: vec2f) -> vec3f {
     let v = q/radius;
     let r = length(v);
     let z = sqrt(max(0.,1.-r*r));
@@ -358,8 +609,12 @@ fn dome(c: vec3f, q: vec2f, pigment: vec3f, radius: f32, depth: f32, hot: f32) -
     a = mix(a,white,.10*z+.12*hot);
     a += .10*glow(sun+.13,.34)*glow(tangent,.42);
     if (radius > 32.) {
-        a = mix(a,bubbles(a,uv,30.,3.7,1.3+pigment.g),.74);
-        a = mix(a,bubbles(a,uv,17.,1.4,1.2+pigment.r),.59);
+        // Bubbles turn with the gel. The outer layer lags the centre,
+        // while the softbox reflection stays aligned with the light.
+        let angle = turn.x - .6*turn.y*r*r;
+        let gel = cos(angle)*uv + sin(angle)*vec2f(uv.y,-uv.x);
+        a = mix(a,bubbles(a,gel,30.,3.7,1.3+pigment.g),.74);
+        a = mix(a,bubbles(a,gel,17.,1.4,1.2+pigment.r),.59);
     }
     a *= 1.-.55*glow(r-.89,.11);
     a += pigment*.30*glow(r-.81,.11);
@@ -387,19 +642,31 @@ fn dial(c: vec3f, p: vec2f, i: i32) -> vec3f {
     let angle = atan2(p.x,-p.y+.00001);
     let tick = clamp(round(angle/.3),-8.,8.)*.3;
     let dir = vec2f(sin(tick),-cos(tick));
-    let on = select(0.,1.,tick<=a);
-    var col = mix(c,ink,inside(length(p-63.*dir)-mix(1.7,2.25,on))*(.48+.52*on));
+    let on = smoothstep(-.07,0.,a-tick);
+    let rot = vec2f(sin(a),-cos(a));
+    // A bead on the fixed scale shows the angle even as the cap twists.
+    let arc = inside(abs(r-63.)-.95)*inside(63.*max(-2.4-angle,angle-a));
+    var col = mix(c,ink,.70*state.y*arc);
+    col = mix(col,ink,inside(length(p-63.*dir)-mix(1.7,2.25,on))*(.48+.52*on));
+    let bead = length(p-63.*rot);
+    col = mix(col,ink,state.y*inside(bead-5.1));
+    col = mix(col,white,state.y*inside(bead-3.3));
     col *= 1.-vec3f(.13,.5,.28)*glow(r-49.,5.);
     col += vec3f(.4,.36,.33)*glow(r-54.,2.1)*sat(p.y/43.);
-    // Squash the cap and push its midsection out, leaving its foot planted.
-    let belly = glow(p.y,32.);
+    // The upper shoulder leans into a turn. Pin the bottom to its socket.
     let squeeze = clamp(state.x,-.52,1.35);
-    let q = (p+vec2f(0.,5.-9.*squeeze))/vec2f(1.+squeeze*(.05+.087*belly),1.-squeeze*.18);
-    col = dome(col,q,pigments[i],46.5,max(2.,10.-6.*state.x),state.y);
-    let rot = vec2f(sin(a),-cos(a));
-    let marker = line(q,rot*12.,rot*29.);
-    col *= 1.-vec3f(.22,.32,.28)*glow(marker-4.,1.25);
-    col = mix(col,ink,.45*inside(line(q-vec2f(0.,2.),rot*12.,rot*29.)-4.1));
+    let center = vec2f(2.*state.w,8.*squeeze-5.);
+    let v = p-center;
+    let shear = .26*state.w*v.y*(1.-smoothstep(0.,45.,v.y));
+    let scale = vec2f(1.+squeeze*(.05+.087*glow(p.y,32.)),1.-squeeze*.16);
+    let q = (v+vec2f(shear,0.))/scale;
+    col = dome(col,q,pigments[i],46.5,10.-6.*squeeze,state.y,vec2f(a,state.w));
+    // Shorten the pointer with the gel, but aim it at the bead in panel space.
+    let aim = 63.*rot-center;
+    let axis = aim/length((aim+vec2f(.26*state.w*aim.y,0.))/scale);
+    let marker = line(v,axis*11.,axis*27.);
+    col = mix(min(col,white),ink,.45*glow(marker-4.,1.25));
+    col = mix(col,ink,.45*inside(line(v-vec2f(0.,2.),axis*11.,axis*27.)-4.1));
     col = mix(col,vec3f(1.,1.,.98),inside(marker-3.85));
     return col;
 }
@@ -517,7 +784,9 @@ fn logo(c: vec3f, p: vec2f) -> vec3f {
 fn trace(x: f32) -> vec2f {
     let w = x*7.9+u.mode.x;
     let wave = sin(w)+u.parts[25].z*.56*sin(2.*w+.4)+u.parts[29].z*.19*sin(4.*w);
-    let y = wave*(1.-sq(x))*(15.+7.*u.mode.y)*(.53+.68*u.parts[28].z);
+    let preview = wave*(15.+7.*u.mode.y)*(.53+.68*u.parts[28].z);
+    let i = i32(round(37.+37.*x));
+    let y = mix(preview,u.scope[i/4][i%4],u.mode.w)*(1.-sq(x));
     return vec2f(117.+37.*x,clamp(y,-31.,31.));
 }
 fn screen(c: vec3f, p: vec2f) -> vec3f {
@@ -571,7 +840,7 @@ fn button(c: vec3f,p: vec2f,i: i32) -> vec3f {
     let q = (p+vec2f(0.,2.-5.*s.x))/vec2f(1.+s.x*.13,1.-s.x*.16);
     let lit = i==4 && u.mode.z>.5;
     let pigment = select(vec3f(1.,.894,.835),vec3f(1.,.08,.24),lit);
-    var col = dome(c,q,pigment,26.,max(1.,6.-s.x*4.),s.y);
+    var col = dome(c,q,pigment,26.,max(1.,6.-s.x*4.),s.y,vec2f(0.));
     var d = line(q,vec2f(-9.,0.),vec2f(9.,0.))-2.8;
     var sign = ink;
     if (i==3) { d=min(d,line(q,vec2f(0.,-9.),vec2f(0.,9.))-2.8); }
@@ -605,6 +874,15 @@ fn button(c: vec3f,p: vec2f,i: i32) -> vec3f {
 }
 `;
 
+function dialText(i) {
+    const value = dials[i].value;
+    if (i === 1 || i === 2) {
+        const seconds = i === 1 ? attackTime(value) : releaseTime(value);
+        return seconds < 1 ? (1000*seconds).toFixed(fine ? 1 : 0) + " ms" : seconds.toFixed(fine ? 3 : 2) + " s";
+    }
+    return (100*value).toFixed(fine ? 1 : 0) + "%";
+}
+
 function lettering() {
     const g = overlayCtx;
     const scale = Math.min(overlay.width / 1200, overlay.height / 760);
@@ -628,15 +906,15 @@ function lettering() {
         g.fillText(str, 0, 0);
         g.restore();
     }
+    const editing = until > time || drag?.type === "dial";
+    const title = editing ? labels[readout] : patches[patch][0];
+    const value = editing ? dialText(readout) : "0" + (patch + 1);
     for (let i = 0; i < labels.length; ++i) {
-        label(labels[i], knobX(i), 364, 20);
+        label(editing && readout === i ? value : labels[i], knobX(i), 364, 20);
     }
     label("OCT", 921, 137, 13);
     label(octave > 0 ? "+" + octave : String(octave), 921, 163, 25);
     label("Hold", 1056, 197, 15);
-    const editing = until > time || drag?.type === "dial";
-    const title = editing ? labels[readout] : patches[patch][0];
-    const value = editing ? Math.round(dials[readout] * 100) + "%" : "0" + (patch + 1);
     const chord = noteText();
     label(editing ? value : chord || "PATCH   " + value, 502, 137, 13, "#ff9bcf", "left");
     label(title, 501, 169, 25, "#fff5de", "left");
@@ -683,14 +961,15 @@ async function start() {
         vertex: {module, entryPoint: "vs"},
         fragment: {module, entryPoint: "fs", targets: [{format}]},
     });
-    const data = new Float32Array((4+motion.length)*4);
+    const data = new Float32Array((4+motion.length+19)*4);
+    const trace = data.subarray((4+motion.length)*4);
     const buffer = device.createBuffer({size: data.byteLength, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST});
     const group = device.createBindGroup({
         layout: pipeline.getBindGroupLayout(0),
         entries: [{binding: 0, resource: {buffer}}],
     });
     setOverlayRender(lettering);
-    let last, activity = 0;
+    let last, activity = 0, high = 0;
     function frame(ms) {
         const dt = last === undefined ? 1/60 : clamp((ms-last)/1000, 0, .05);
         last = ms;
@@ -698,23 +977,29 @@ async function start() {
         settle(dt);
         const notes = activeNotes();
         const down = notes.size > 0;
-        const envelope = down ? dials[1] : dials[2] + .3*dials[5];
-        activity += (Number(down)-activity)*(1-Math.exp(-dt/(.025+.42*envelope)));
-        const high = down ? Math.max(...notes) : 0;
+        const envelope = down ? attackTime(dials[1].value)/2 : releaseTime(dials[2].value)/5 + .2*dials[5].value;
+        activity += (Number(down)-activity)*(1-Math.exp(-dt/(.025+envelope)));
+        if (down) high = Math.max(...notes);
+        const live = analyser && activity > .005;
+        if (live) readScope(trace, high);
         phase += dt * (2 + 11 * activity * 2**(octave*.5+high/24));
         const surface = context.getCurrentTexture();
         const w = surface.width, h = surface.height;
         data.set([w,h,time,Math.max(1200/w,760/h),...grip,pullX.x,pullY.x,
             squash.x,lean.x,0,0,
-            phase,activity,Number(hold),patch]);
+            phase,activity,Number(hold),live ? activity : 0]);
         for (let i = 0; i < motion.length; i++) {
             const type = i < 25 ? "key" : i < 31 ? "dial" : "button";
             const index = i < 25 ? i : i < 31 ? i-25 : i-31;
             const on = type === "key" ? notes.has(i) : drag?.type === type && drag.i === index;
             const over = hover?.type === type && hover.i === index;
+            if (type === "dial") {
+                data.set(animateDial(index, on, over, dt), 16+4*i);
+                continue;
+            }
             const m = motion[i];
             spring(m, Number(on), on ? 555 : 362, on ? 16 : 9.5, dt);
-            data.set([m.x,Number(over),type === "dial" ? dials[index] : 0,Number(on)],16+4*i);
+            data.set([m.x,Number(over),0,Number(on)],16+4*i);
         }
         device.queue.writeBuffer(buffer,0,data);
         const encoder = device.createCommandEncoder();
@@ -730,4 +1015,5 @@ async function start() {
     }
     requestAnimationFrame(frame);
 }
+startAudio().catch(e => console.warn("Jelly audio unavailable: " + e.message));
 await start();
