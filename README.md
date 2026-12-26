@@ -9,6 +9,7 @@ JavaScript and TypeScript sketches for [MGFX](https://github.com/olilarkin/mgfx)
 | ![Mycelium](screenshots/mycelium.jpg)<br>Mycelium | ![In Bloom](screenshots/bloom.jpg)<br>In Bloom | ![Koi pond](screenshots/koi.jpg)<br>Koi pond |
 | ![The Long Way Up](screenshots/escher.jpg)<br>The Long Way Up | ![Spiral](screenshots/sketch.jpg)<br>Spiral | ![Alpacalypse](screenshots/alpaca_tunnel.jpg)<br>Alpacalypse |
 | ![Sample Accurate](screenshots/sample_accurate.jpg)<br>Sample Accurate | ![Kaleidoscope](screenshots/kaleidoscope.jpg)<br>Kaleidoscope | ![Wet Show](screenshots/wet_show.jpg)<br>[Wet Show](wet_show.js) |
+| ![Jelly](screenshots/jelly.jpg)<br>[Jelly](jelly.js) | | |
 
 ## Running
 
@@ -22,12 +23,20 @@ Then run any sketch from the root of this repository:
 
 ```sh
 mgfx run lantern.js
+mgfx run jelly.js --watch
 mgfx run typescript/koi.ts --width 960 --height 640
 ```
 
 TypeScript sketches also need [esbuild](https://esbuild.github.io) on your PATH (`brew install esbuild`).
 
 Add `--watch` to reload when you save the script, or `--fullscreen` to fill the screen. `mgfx run --help` lists the other options.
+
+### Jelly
+
+[Jelly](jelly.js) is a 25-voice synth with a stretchable WebGPU panel and a stereo Web Audio engine. Press **Space** to turn on Hold, play a chord, then drag the pink case sideways to bend the pitch or vertically to change the brightness. Let go to hear the chord spring back into tune.
+
+- Play with the mouse or `A W S E D F T G Y H U J K O L P ; '`. **Z/X** shift octaves and **Esc** silences notes and echoes.
+- Use **Left/Right** to browse eight patches. Drag or scroll a knob to adjust it, hold **Shift** for fine control, or double-click to restore the patch value.
 
 ### Wet Show
 
