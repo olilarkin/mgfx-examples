@@ -1,0 +1,1 @@
+globalThis.rimToRimCapture = true;

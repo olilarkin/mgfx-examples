@@ -1,2 +1,12 @@
 *imgui.ini
 /_site/
+
+# The optional performance demo is built locally from the viewer's media.
+/performances/polymrithm/*.wav
+/performances/polymrithm/*.flac
+/performances/polymrithm/*.mp4
+/performances/polymrithm/*.mkv
+/performances/polymrithm/score.js
+/performances/polymrithm/voice.js
+/performances/polymrithm/__pycache__/
+/performances/polymrithm/.prepare-*/

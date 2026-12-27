@@ -26,6 +26,7 @@ TITLES = {
     "mycelium_ball": "Mycelium ball",
     "opart_demo": "Op Art",
     "oscilloscope": "OS-72 oscilloscope",
+    "rim_to_rim": "Rim to Rim",
     "sketch": "Spiral",
 }
 FEATURED = ["lantern", "turnstone", "pelagia", "wet_show", "pinboard", "mycelium_ball"]
