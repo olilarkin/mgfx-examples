@@ -13,9 +13,9 @@ JavaScript and TypeScript sketches for [MGFX](https://github.com/olilarkin/mgfx)
 | [![Sample Accurate](screenshots/sample_accurate.jpg)](https://olilarkin.github.io/mgfx-examples/sample_accurate/)<br>[Sample Accurate](sample_accurate.js) | [![Kaleidoscope](screenshots/kaleidoscope.jpg)](https://olilarkin.github.io/mgfx-examples/kaleidoscope/)<br>[Kaleidoscope](kaleidoscope.js) | [![Wet Show](screenshots/wet_show.jpg)](https://olilarkin.github.io/mgfx-examples/wet_show/)<br>[Wet Show](wet_show.js) |
 | [![Jelly](screenshots/jelly.jpg)](https://olilarkin.github.io/mgfx-examples/jelly/)<br>[Jelly](jelly.js) | [![OS-72 oscilloscope](screenshots/oscilloscope.jpg)](https://olilarkin.github.io/mgfx-examples/oscilloscope/)<br>[OS-72 oscilloscope](oscilloscope.js) | [![Helio-6](screenshots/helio_6.jpg)](https://olilarkin.github.io/mgfx-examples/helio_6/)<br>[Helio-6](helio_6.js) |
 | [![Op Art](screenshots/opart_demo.jpg)](https://olilarkin.github.io/mgfx-examples/opart_demo/)<br>[Op Art](opart_demo.js) | [![Image cube](screenshots/image_cube.jpg)](https://olilarkin.github.io/mgfx-examples/image_cube/)<br>[Image cube](image_cube.js) | [![Triangle](screenshots/triangle.jpg)](https://olilarkin.github.io/mgfx-examples/triangle/)<br>[Triangle](triangle.js) |
-| [![Guitar tuner](screenshots/guitar_tuner.jpg)](https://olilarkin.github.io/mgfx-examples/guitar_tuner/)<br>[Guitar tuner](guitar_tuner.js) | | |
+| [![Guitar tuner](screenshots/guitar_tuner.jpg)](https://olilarkin.github.io/mgfx-examples/guitar_tuner/)<br>[Guitar tuner](guitar_tuner.js) | [![Rim to Rim](screenshots/rim_to_rim.jpg)](https://olilarkin.github.io/mgfx-examples/rim_to_rim/)<br>[Rim to Rim](rim_to_rim.js) | |
 
-Some sketches have a guide to their controls: [Wet Show](guides/wet_show.md), [Jelly](guides/jelly.md), [OS-72 oscilloscope](guides/oscilloscope.md), [Helio-6](guides/helio_6.md) and [Guitar tuner](guides/guitar_tuner.md).
+Some sketches have a guide to their controls: [Wet Show](guides/wet_show.md), [Jelly](guides/jelly.md), [OS-72 oscilloscope](guides/oscilloscope.md), [Helio-6](guides/helio_6.md), [Guitar tuner](guides/guitar_tuner.md) and [Rim to Rim](guides/rim_to_rim.md).
 
 ## Running
 
