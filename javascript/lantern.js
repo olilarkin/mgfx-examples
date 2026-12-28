@@ -18,7 +18,7 @@
 //   A           automatic changes on / off      Space   stop / start the lantern
 //   Tab         show / hide the sliders
 //
-// mgfx run examples/webgpu_js_demo/lantern.js
+// mgfx run javascript/lantern.js
 
 const DUST = 1 << 16;
 const GOBO = 1024;              // carving, by direction

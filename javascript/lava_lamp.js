@@ -1,4 +1,4 @@
-// Lava lamp  ·  mgfx run lava_lamp.js --width 1280 --height 720
+// Lava lamp  ·  mgfx run javascript/lava_lamp.js --width 1280 --height 720
 //
 // Click or F for a close-up, scroll to zoom. Space pauses, H toggles the
 // heater, C starts with settled wax, R restores the warm start. Tab for controls.
@@ -661,7 +661,7 @@ const lens = screen + /* wgsl */`
 `;
 
 async function main() {
-    if (!navigator.gpu) throw new Error("Lava lamp needs WebGPU. Use mgfx run lava_lamp.js");
+    if (!navigator.gpu) throw new Error("Lava lamp needs WebGPU. Use mgfx run javascript/lava_lamp.js");
     const adapter = await navigator.gpu.requestAdapter();
     if (!adapter) throw new Error("No WebGPU adapter available");
     const device = await adapter.requestDevice();
@@ -715,7 +715,7 @@ async function main() {
     const field = module(surface);
     const deposit = kernel(field,"deposit", ...particles.map(p => [null,p,grid]));
     const resolve = kernel(field,"resolve", [null,null,grid,volume]);
-    const room = device.createTextureFromImage("res://images/lava_lamp.jpg");
+    const room = device.createTextureFromImage("res://../images/lava_lamp.jpg");
     if (!room) throw new Error("Include images/lava_lamp.jpg with the sketch");
     const linear = device.createSampler({minFilter:"linear", magFilter:"linear"});
     const render = (module, entryPoint, target = "rgba16float") => device.createRenderPipeline({

@@ -1,5 +1,5 @@
 // Nixie • four clear Z5660M-style indicators. All dimensions in millimetres.
-// mgfx run nixie.js --width 1280 --height 720
+// mgfx run javascript/nixie.js --width 1280 --height 720
 // Click a tube to inspect it, drag to orbit, scroll to zoom. Tab for controls.
 // Space switches the supply, 0–9 select cathodes, C clock, S sweep, R replay.
 
@@ -863,7 +863,7 @@ setImGuiRender(()=>{
 });
 
 async function main() {
-    if (!navigator.gpu) throw new Error("Nixie requires WebGPU. Use mgfx run nixie.js");
+    if (!navigator.gpu) throw new Error("Nixie requires WebGPU. Use mgfx run javascript/nixie.js");
     const adapter=await navigator.gpu.requestAdapter();
     if (!adapter) throw new Error("No WebGPU adapter available");
     const device=await adapter.requestDevice();

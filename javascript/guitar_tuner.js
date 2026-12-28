@@ -1,5 +1,5 @@
 // Strobe tuner for guitar
-// mgfx run guitar_tuner.js
+// mgfx run javascript/guitar_tuner.js
 //
 // Play a string. The nearest one is picked out, and the stripes drift with its
 // tuning error: right when sharp, left when flat, still when it is in tune.

@@ -2,8 +2,8 @@
 // Inspired by Knut Fjørtoft's cover artwork for Biosphere's 1994 album Patashnik.
 // https://biosphere.bandcamp.com/album/patashnik-reissue-with-bonus-album
 //
-// mgfx run biosphere.js --width 1280 --height 720
-// mgfx compile biosphere.js --web -o Biosphere.html
+// mgfx run javascript/biosphere.js --width 1280 --height 720
+// mgfx compile javascript/biosphere.js --web -o Biosphere.html
 //
 // Drag to place the moon and relight the clouds, scroll to change altitude.
 // Space pauses time, R returns to the opening view, Tab shows the controls.
@@ -370,7 +370,7 @@ setImGuiRender(() => {
 });
 
 async function main() {
-    if (!navigator.gpu) throw new Error("Biosphere needs WebGPU. Use mgfx run biosphere.js");
+    if (!navigator.gpu) throw new Error("Biosphere needs WebGPU. Use mgfx run javascript/biosphere.js");
     const adapter = await navigator.gpu.requestAdapter();
     if (!adapter) throw new Error("No WebGPU adapter available");
     const device = await adapter.requestDevice();

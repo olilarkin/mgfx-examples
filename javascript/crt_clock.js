@@ -1,4 +1,4 @@
-// CRT Clock  •  mgfx run crt_clock.js --watch
+// CRT Clock  •  mgfx run javascript/crt_clock.js --watch
 // Click the red switch or press Space for power. Click the tube or press C
 // for phosphor colour. H 12/24-hour, V 1976/live, Tab adjustments.
 
@@ -10,7 +10,7 @@ if (canvas.width === 800 && canvas.height === 600) {
 
 const cabinet = new Image();
 cabinet.onerror = e => console.error(e.message);
-cabinet.src = "images/crt_clock.jpg";
+cabinet.src = "../images/crt_clock.jpg";
 const brightness = mgfx.param("brightness", { default: 1, min: 0.25, max: 1.5 });
 const bloom = mgfx.param("bloom", { default: 1, min: 0, max: 2 });
 const scanlines = mgfx.param("scanlines", { default: 0.6, min: 0, max: 1 });

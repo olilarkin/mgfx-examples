@@ -1,4 +1,4 @@
-// Van de Graaff   /   mgfx run van_de_graaff.js --width 1200 --height 800
+// Van de Graaff   /   mgfx run javascript/van_de_graaff.js --width 1200 --height 800
 // Drag the grounded ball to change the gap. Drag elsewhere to orbit, wheel to zoom.
 // Space motor, M mute, F focus, X section, E electric field, P pause, Tab instruments.
 
@@ -1309,7 +1309,7 @@ setImGuiRender(()=>{
 });
 
 async function run() {
-    if (!navigator.gpu) throw new Error("Van de Graaff requires WebGPU. Use mgfx run van_de_graaff.js");
+    if (!navigator.gpu) throw new Error("Van de Graaff requires WebGPU. Use mgfx run javascript/van_de_graaff.js");
     const adapter=await navigator.gpu.requestAdapter();
     if (!adapter) throw new Error("No WebGPU adapter available");
     const device=await adapter.requestDevice();

@@ -2,8 +2,8 @@
 // Inspired by the cover artwork for Coil's 1990 single "Windowpane".
 // https://www.brainwashed.com/common/htdocs/discog/loci3.php
 //
-// mgfx run window_pane.js --width 900 --height 900
-// mgfx compile window_pane.js --web -o window_pane.html
+// mgfx run javascript/window_pane.js --width 900 --height 900
+// mgfx compile javascript/window_pane.js --web -o window_pane.html
 //
 // Drag in the sky to set the sun. Touch the lake to make waves.
 // Space pauses, Tab opens the controls, R returns to the opening shot.
@@ -475,7 +475,7 @@ function droplets(t, previous, scale) {
 }
 
 async function main() {
-    if (!navigator.gpu) throw new Error("Window Pane needs WebGPU. Use mgfx run window_pane.js");
+    if (!navigator.gpu) throw new Error("Window Pane needs WebGPU. Use mgfx run javascript/window_pane.js");
     const adapter = await navigator.gpu.requestAdapter();
     if (!adapter) throw new Error("No WebGPU adapter available");
     const device = await adapter.requestDevice();

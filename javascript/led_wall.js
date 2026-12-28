@@ -1,5 +1,5 @@
 // LED Wall
-// mgfx run led_wall.js --width 1280 --height 720
+// mgfx run javascript/led_wall.js --width 1280 --height 720
 //
 // Click the wall to send out a wave. Drag to look around, scroll to zoom.
 // 1 / 2 / 3 change the animation, Space pauses, Tab opens controls, R resets.
@@ -417,7 +417,7 @@ setImGuiRender(() => {
 });
 
 async function main() {
-    if (!navigator.gpu) throw new Error("LED Wall needs WebGPU. Use mgfx run led_wall.js");
+    if (!navigator.gpu) throw new Error("LED Wall needs WebGPU. Use mgfx run javascript/led_wall.js");
     const adapter = await navigator.gpu.requestAdapter();
     if (!adapter) throw new Error("No WebGPU adapter available");
     const device = await adapter.requestDevice();

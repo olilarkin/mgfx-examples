@@ -1,4 +1,4 @@
-// Dreamachine  ·  mgfx run dreamachine.js --width 1200 --height 800
+// Dreamachine  ·  mgfx run javascript/dreamachine.js --width 1200 --height 800
 // Brion Gysin and Ian Sommerville. Dimensions in inches from the Temple Press
 // construction drawing (1992), pp. 10–16. See guides/dreamachine.md.
 // Starts still. Space plays at 1/16 speed. Full speed requires confirmation.

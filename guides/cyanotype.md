@@ -1,9 +1,9 @@
 # Cyanotype
 
-Run [Cyanotype](../cyanotype.js) from the repository root. Four imaginary machines take turns on a sheet of Prussian blue paper. A wash passes across the drawing to reveal the next print. At the default nine seconds per plate, the whole sequence loops in 36 seconds.
+Run [Cyanotype](../javascript/cyanotype.js) from the repository root. Four imaginary machines take turns on a sheet of Prussian blue paper. A wash passes across the drawing to reveal the next print. At the default nine seconds per plate, the whole sequence loops in 36 seconds.
 
 ```sh
-mgfx run cyanotype.js --watch
+mgfx run javascript/cyanotype.js --watch
 ```
 
 ![Libellula, a clockwork dragonfly printed in ivory on worn blue paper](../screenshots/cyanotype.jpg)
@@ -51,6 +51,6 @@ The capital letters and moving parts are drawn with Canvas paths. Each sheet has
 Export a standalone page for a WebGPU browser or render the opening print with the following commands.
 
 ```sh
-mgfx compile cyanotype.js --web -o Cyanotype.html
-mgfx render cyanotype.js --width 1500 --height 1000 --time 0 -o plate.png
+mgfx compile javascript/cyanotype.js --web -o Cyanotype.html
+mgfx render javascript/cyanotype.js --width 1500 --height 1000 --time 0 -o plate.png
 ```

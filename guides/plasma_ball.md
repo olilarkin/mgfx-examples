@@ -4,11 +4,11 @@ Hold the glass and drag to draw a bright filament to your finger. Listen for a s
 
 ![Blue-violet filaments branching into pink patches on a glass globe](../screenshots/plasma_ball.jpg)
 
-Run [the sketch](../plasma_ball.js) from the repository root, or export a self-contained HTML file for a WebGPU browser. Click or press a key in the browser to enable audio.
+Run [the sketch](../javascript/plasma_ball.js) from the repository root, or export a self-contained HTML file for a WebGPU browser. Click or press a key in the browser to enable audio.
 
 ```sh
-mgfx run plasma_ball.js --width 1200 --height 800
-mgfx compile plasma_ball.js --web --include images/plasma_workshop.jpg --include images/plasma_wood.jpg -o Plasma-Ball.html
+mgfx run javascript/plasma_ball.js --width 1200 --height 800
+mgfx compile javascript/plasma_ball.js --web --include images/plasma_workshop.jpg --include images/plasma_wood.jpg -o Plasma-Ball.html
 ```
 
 | Control | Action |

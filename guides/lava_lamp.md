@@ -1,9 +1,9 @@
 # Lava lamp
 
-Run [Lava lamp](../lava_lamp.js) from the repository root with the WebGPU backend.
+Run [Lava lamp](../javascript/lava_lamp.js) from the repository root with the WebGPU backend.
 
 ```sh
-mgfx run lava_lamp.js --width 1280 --height 720
+mgfx run javascript/lava_lamp.js --width 1280 --height 720
 ```
 
 ![Orange wax rising through purple liquid in a tapered glass lamp](../screenshots/lava_lamp.jpg)
@@ -28,5 +28,5 @@ The surrounding liquid uses an approximate convection field with upward flow nea
 The renderer builds a 3D density and temperature texture from the particles, refracts rays through the glass into the liquid and lights the wax from below. The [room backdrop](../images/lava_lamp.jpg) is the only image asset. Include it when exporting a standalone page for a WebGPU browser.
 
 ```sh
-mgfx compile lava_lamp.js --web --include images/lava_lamp.jpg -o Lava-Lamp.html
+mgfx compile javascript/lava_lamp.js --web --include images/lava_lamp.jpg -o Lava-Lamp.html
 ```

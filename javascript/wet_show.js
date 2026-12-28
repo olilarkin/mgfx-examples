@@ -1,7 +1,7 @@
 // Wet Show  •  oil and dye between two glass plates
-// mgfx run wet_show.js --width 1280 --height 720 --watch
-// mgfx run wet_show.js --save-params show.json
-// mgfx run wet_show.js --params show.json --headless --no-hidpi --width 1920 --height 1080 --video show.mp4 --fps 30 --frames 900
+// mgfx run javascript/wet_show.js --width 1280 --height 720 --watch
+// mgfx run javascript/wet_show.js --save-params show.json
+// mgfx run javascript/wet_show.js --params show.json --headless --no-hidpi --width 1920 --height 1080 --video show.mp4 --fps 30 --frames 900
 //
 // 1–4 load plates, P changes just the colours, Tab opens the mixing desk.
 // With the desk hidden, click to pour or drag to stir. Space pauses, R restarts,
@@ -1050,7 +1050,7 @@ function feed(time, dt, index, mode) {
 }
 
 async function main() {
-    if (!navigator.gpu) throw new Error("Wet Show needs WebGPU. Use mgfx run wet_show.js");
+    if (!navigator.gpu) throw new Error("Wet Show needs WebGPU. Use mgfx run javascript/wet_show.js");
     const adapter = await navigator.gpu.requestAdapter();
     const device = await adapter.requestDevice();
     const context = canvas.getContext("webgpu");

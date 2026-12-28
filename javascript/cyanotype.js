@@ -1,6 +1,6 @@
 // Cyanotype — four mechanical studies, plates VII–X
 // Click the side arrows or press Left/Right to change plates. C toggles cycling.
-// mgfx run cyanotype.js --watch
+// mgfx run javascript/cyanotype.js --watch
 // Click or Space to stop/start. Drag across the sheet to turn the crank.
 // Scroll to magnify, then drag to pan. 1–3 inspect the figures, 0 fits the sheet.
 // Shift + Left/Right steps the mechanism. M mutes sound. Tab shows the parameters.

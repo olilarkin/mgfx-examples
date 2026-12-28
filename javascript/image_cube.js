@@ -5,7 +5,7 @@
 // 1. device.createTextureFromImage(path) - convenience helper that creates texture in one call
 // 2. loadImageData(path) + device.createTexture() + queue.writeTexture() - low-level approach
 //
-// Run with: mgfx run image_cube.js
+// Run with: mgfx run javascript/image_cube.js
 
 (async function() {
 
@@ -17,7 +17,7 @@ context.configure({ device, format });
 
 // Try loading a texture from file using the convenience helper
 // Falls back to procedural texture if image loading fails
-let texture = device.createTextureFromImage('res://images/logo.png');
+let texture = device.createTextureFromImage('res://../images/logo.png');
 let textureSize = 256;
 
 if (!texture) {

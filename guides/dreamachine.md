@@ -31,9 +31,9 @@ WebGPU tests the near and far walls separately. The same cutouts shape the light
 
 ## Run or export
 
-From the repository root, run [the sketch](../dreamachine.js) with MGFX or build a self-contained page for a WebGPU browser. All geometry and shading are procedural.
+From the repository root, run [the sketch](../javascript/dreamachine.js) with MGFX or build a self-contained page for a WebGPU browser. All geometry and shading are procedural.
 
 ```sh
-mgfx run dreamachine.js --width 1200 --height 800
-mgfx compile dreamachine.js --web -o Dreamachine.html
+mgfx run javascript/dreamachine.js --width 1200 --height 800
+mgfx compile javascript/dreamachine.js --web -o Dreamachine.html
 ```

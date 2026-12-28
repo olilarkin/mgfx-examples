@@ -16,7 +16,7 @@
 //   A         automatic changes on / off
 //   B         drop the balls again    Tab      show / hide the sliders
 //
-// mgfx run examples/webgpu_js_demo/pinboard.js
+// mgfx run javascript/pinboard.js
 
 const G = 160;                  // pins per side, one unit apart
 const BALLS = 28;

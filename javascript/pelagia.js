@@ -1,5 +1,5 @@
 // Pelagia — a bloom of luminous jellyfish
-// mgfx run examples/webgpu_js_demo/pelagia.js --width 1280 --height 800
+// mgfx run javascript/pelagia.js --width 1280 --height 800
 //
 // Drag to turn the nearest jellyfish, scroll to zoom, click to send a pulse.
 // 1–3 change the pigments, Space pauses, R resets the view, Tab shows the sliders.
@@ -474,7 +474,7 @@ canvas.addEventListener("keydown", e => {
 });
 
 async function main() {
-    if (!navigator.gpu) throw new Error("Pelagia requires WebGPU. Use mgfx run pelagia.js");
+    if (!navigator.gpu) throw new Error("Pelagia requires WebGPU. Use mgfx run javascript/pelagia.js");
     const adapter = await navigator.gpu.requestAdapter();
     const device = await adapter.requestDevice();
     const context = canvas.getContext("webgpu");

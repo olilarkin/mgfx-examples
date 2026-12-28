@@ -20,7 +20,7 @@
 //
 // While the sequence runs, the keys transpose it.
 //
-// mgfx run examples/webgpu_js_demo/turnstone.js
+// mgfx run javascript/turnstone.js
 
 const TAN_HALF_FOV = 0.24;
 const VOICES = 4;

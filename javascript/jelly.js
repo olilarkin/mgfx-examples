@@ -1,5 +1,5 @@
 // Jelly | WebGPU + Web Audio synthesizer
-// mgfx run jelly.js --watch
+// mgfx run javascript/jelly.js --watch
 // Drag a dial up/right or scroll to turn it. Shift for fine control, double-click to reset.
 // Play with the mouse or A W S E D F T G Y H U J K O L P ; '  |  Z/X shift octave.
 // Stretch the case sideways to bend pitch, up/down to brighten/darken the sound.
@@ -949,7 +949,7 @@ function lettering() {
 }
 
 async function start() {
-    if (!navigator.gpu) throw new Error("Jelly needs WebGPU. Use mgfx run jelly.js");
+    if (!navigator.gpu) throw new Error("Jelly needs WebGPU. Use mgfx run javascript/jelly.js");
     const adapter = await navigator.gpu.requestAdapter();
     const device = await adapter.requestDevice();
     const context = canvas.getContext("webgpu");

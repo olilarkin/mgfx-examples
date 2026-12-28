@@ -1,5 +1,5 @@
 // Evangelion • NERV display studies
-// mgfx run evangelion.js --watch
+// mgfx run javascript/evangelion.js --watch
 // 1–9 latch a monitor, 0 switches automatically. Click / arrows to step,
 // drag horizontally to shuttle, Space to freeze, R to restart, M to mute, Tab for settings.
 // Reference timecodes below are in "Interfaces of Neon Genesis Evangelion".
@@ -1474,7 +1474,7 @@ async function openAudio() {
     } finally {
         URL.revokeObjectURL(url);
     }
-    const wav = await (await fetch("sounds/evangelion.wav")).arrayBuffer();
+    const wav = await (await fetch("../sounds/evangelion.wav")).arrayBuffer();
     terminal = new AudioWorkletNode(ac, "terminal", {
         numberOfInputs: 0, outputChannelCount: [2],
         processorOptions: soundBank(wav)

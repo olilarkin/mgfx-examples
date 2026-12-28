@@ -1,13 +1,13 @@
 # OS-72 oscilloscope
 
-[OS-72](../oscilloscope.js) opens in X–Y mode with two sine waves at a 3:2 frequency ratio. Turn **CH 2 RATIO** to change the Lissajous figure, or select **DUAL** to see the waves separately. Try **FM** with **PERSIST** turned up to leave a phosphor trail.
+[OS-72](../javascript/oscilloscope.js) opens in X–Y mode with two sine waves at a 3:2 frequency ratio. Turn **CH 2 RATIO** to change the Lissajous figure, or select **DUAL** to see the waves separately. Try **FM** with **PERSIST** turned up to leave a phosphor trail.
 
 ![OS-72 oscilloscope showing a green Lissajous figure](oscilloscope.jpg)
 
 Run it from the root of the repository:
 
 ```sh
-mgfx run oscilloscope.js --watch
+mgfx run javascript/oscilloscope.js --watch
 ```
 
 Use the **LINES / PARTICLES** switch below the vents or press **P** to change the trace. Both modes use at least 256 samples per channel per sweep. Press **Space** or click the glass to freeze the capture and compare both renderers on the same signal.
@@ -20,4 +20,4 @@ Press **POWER** to stop capture. The last trace collapses into a horizontal line
 
 The test signals are silent. **MIC** uses the default microphone for CH 1 in a Web Audio build and keeps a sine reference on CH 2. Select a test signal or switch off the scope to release the microphone. The voltage scale treats full-scale audio as 1 V.
 
-To package the sketch, include the panel artwork with `mgfx compile oscilloscope.js --include images/oscilloscope.jpg -o oscilloscope`.
+To package the sketch, include the panel artwork with `mgfx compile javascript/oscilloscope.js --include images/oscilloscope.jpg -o oscilloscope`.

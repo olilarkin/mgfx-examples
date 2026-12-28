@@ -4,11 +4,11 @@ Drag the small grounded ball closer to the dome. The sparks get shorter, quieter
 
 ![A violet spark jumps from the polished dome to a grounded ball](../screenshots/van_de_graaff.jpg)
 
-Run [the sketch](../van_de_graaff.js) from the repository root or export a single HTML file for a WebGPU browser. Click or press a key in the browser to enable sound. The demo starts charged and features brief, repeated flashes and sharp sounds.
+Run [the sketch](../javascript/van_de_graaff.js) from the repository root or export a single HTML file for a WebGPU browser. Click or press a key in the browser to enable sound. The demo starts charged and features brief, repeated flashes and sharp sounds.
 
 ```sh
-mgfx run van_de_graaff.js --width 1200 --height 800
-mgfx compile van_de_graaff.js --web -o Van-de-Graaff.html
+mgfx run javascript/van_de_graaff.js --width 1200 --height 800
+mgfx compile javascript/van_de_graaff.js --web -o Van-de-Graaff.html
 ```
 
 | Control | Action |

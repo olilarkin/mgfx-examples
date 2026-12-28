@@ -1,8 +1,8 @@
 // Newave — a low sun caught on the crown of a glass tower.
 // Inspired by the cover artwork for Ashra's album New Age of Earth.
 //
-// mgfx run newave.js --width 840 --height 840
-// mgfx compile newave.js --web -o newave.html
+// mgfx run javascript/newave.js --width 840 --height 840
+// mgfx compile javascript/newave.js --web -o newave.html
 //
 // Drag sideways to orbit, vertically to raise or lower the sun.
 // Click to send a flash down the glass.
@@ -413,7 +413,7 @@ setImGuiRender(() => {
 });
 
 async function main() {
-    if (!navigator.gpu) throw new Error("Newave needs WebGPU. Use mgfx run newave.js");
+    if (!navigator.gpu) throw new Error("Newave needs WebGPU. Use mgfx run javascript/newave.js");
     const adapter = await navigator.gpu.requestAdapter();
     if (!adapter) throw new Error("No WebGPU adapter available");
     const device = await adapter.requestDevice();

@@ -1,13 +1,13 @@
 # Helio-6
 
-[Helio-6](../helio_6.js) is a playable six-voice synth with a panel inspired by Roland instruments of the late 1970s and early 1980s.
+[Helio-6](../javascript/helio_6.js) is a playable six-voice synth with a panel inspired by Roland instruments of the late 1970s and early 1980s.
 
 ![Helio-6 with a note held, the live scope and stereo output meters](helio_6.jpg)
 
 Run it from the root of the repository:
 
 ```sh
-mgfx run helio_6.js --watch
+mgfx run javascript/helio_6.js --watch
 ```
 
 Press **I** and point at a control to inspect its native bounds, factory, tag, name and parameter value. Press **I** again to hide the inspector. In the source, start at `buildPanel()`. It uses all nine `mgfx.root` factories for vector and SVG knobs, sliders, switches, buttons, a scope, a spectrum, LED meters and a history display. Canvas 2D draws the panel, keycaps, keyboard and X-Y pad.

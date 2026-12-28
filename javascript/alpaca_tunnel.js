@@ -11,7 +11,7 @@
 //   P                   pause
 //   F1                  toggle post-processing
 //
-// Run with: mgfx run alpaca_tunnel.js
+// Run with: mgfx run javascript/alpaca_tunnel.js
 
 // ---------------------------------------------------------------------------
 // Post-processing: glow + colour fringing
@@ -24,15 +24,15 @@ postprocess.addEffect('vignette', { intensity: 0.35, radius: 0.85, softness: 0.5
 // Sounds (optional - game is silent if they are missing)
 // ---------------------------------------------------------------------------
 const snd = {
-    shoot: Audio.load('sounds/laser.wav'),
-    boom: Audio.load('sounds/explosion.wav'),
-    collect: Audio.load('sounds/collect.wav'),
-    gate: Audio.load('sounds/score.wav'),
-    zone: Audio.load('sounds/hyperspace.wav'),
-    hit: Audio.load('sounds/death.wav'),
-    over: Audio.load('sounds/player_death.wav'),
-    bomb: Audio.load('sounds/level_complete.wav'),
-    blip: Audio.load('sounds/blip.wav')
+    shoot: Audio.load('../sounds/laser.wav'),
+    boom: Audio.load('../sounds/explosion.wav'),
+    collect: Audio.load('../sounds/collect.wav'),
+    gate: Audio.load('../sounds/score.wav'),
+    zone: Audio.load('../sounds/hyperspace.wav'),
+    hit: Audio.load('../sounds/death.wav'),
+    over: Audio.load('../sounds/player_death.wav'),
+    bomb: Audio.load('../sounds/level_complete.wav'),
+    blip: Audio.load('../sounds/blip.wav')
 };
 function play(s, vol) { if (state !== 'attract') s.play(vol); }
 

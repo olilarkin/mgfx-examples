@@ -1,4 +1,4 @@
-// Plasma ball   ·   mgfx run plasma_ball.js --width 1200 --height 800
+// Plasma ball   ·   mgfx run javascript/plasma_ball.js --width 1200 --height 800
 // Hold the glass to draw current, drag outside to orbit, scroll to zoom.
 // Tab instruments, Space power, P pause, S single pulses, F close-up, M mute.
 //
@@ -1335,7 +1335,7 @@ setImGuiRender(()=>{
 });
 
 async function run() {
-    if (!navigator.gpu) throw new Error("Plasma ball needs WebGPU. Use mgfx run plasma_ball.js");
+    if (!navigator.gpu) throw new Error("Plasma ball needs WebGPU. Use mgfx run javascript/plasma_ball.js");
     const adapter=await navigator.gpu.requestAdapter();
     if (!adapter) throw new Error("No WebGPU adapter available");
     const device=await adapter.requestDevice();
@@ -1374,8 +1374,8 @@ async function run() {
     // glass reflections, satin plastic and the out-of-focus room.
     const repeatSampler=device.createSampler({minFilter:"linear",magFilter:"linear",
         addressModeU:"repeat",addressModeV:"repeat"});
-    const studio=device.createTextureFromImage("res://images/plasma_workshop.jpg");
-    const desk=device.createTextureFromImage("res://images/plasma_wood.jpg");
+    const studio=device.createTextureFromImage("res://../images/plasma_workshop.jpg");
+    const desk=device.createTextureFromImage("res://../images/plasma_wood.jpg");
     if (!studio || !desk) throw new Error("Plasma ball needs the workshop and wood textures. See guides/plasma_ball.md");
     const maps=[studio.createView()];
     const prefilter=device.createCommandEncoder();

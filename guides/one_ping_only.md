@@ -1,9 +1,9 @@
 # One Ping Only
 
-Run [One Ping Only](../one_ping_only.js) from the repository root.
+Run [One Ping Only](../javascript/one_ping_only.js) from the repository root.
 
 ```sh
-mgfx run one_ping_only.js --watch
+mgfx run javascript/one_ping_only.js --watch
 ```
 
 ![Two returns on the green radar scope](../screenshots/one_ping_only.jpg)
@@ -52,5 +52,5 @@ Two SkSL shaders add light to the blank glass. One computes the age of each poin
 To package the example with its artwork and sounds, run
 
 ```sh
-mgfx compile one_ping_only.js --include images/one_ping_only.jpg --include sounds/one_ping_only_sonar.wav --include sounds/one_ping_only_hull.wav --include sounds/one_ping_only_low.wav --include sounds/one_ping_only_high.wav -o one_ping_only
+mgfx compile javascript/one_ping_only.js --include images/one_ping_only.jpg --include sounds/one_ping_only_sonar.wav --include sounds/one_ping_only_hull.wav --include sounds/one_ping_only_low.wav --include sounds/one_ping_only_high.wav -o one_ping_only
 ```

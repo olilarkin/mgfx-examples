@@ -1,5 +1,5 @@
 // Rim to Rim • a percussion duet in six movements (98.4 s)
-// mgfx run rim_to_rim.js --width 1280 --height 800
+// mgfx run javascript/rim_to_rim.js --width 1280 --height 800
 //
 // Space pauses, 1–6 cue a movement, R restarts, M mutes, P adjusts volume and picture delay.
 // When a local performance includes a movie, V hides or shows the footage.

@@ -1,5 +1,5 @@
 // One Ping Only · analog radar
-// mgfx run one_ping_only.js --watch
+// mgfx run javascript/one_ping_only.js --watch
 // Drag the knobs vertically or scroll over them. Click the glass to add a
 // reflector, drag to measure bearing and range. Space holds the picture.
 // S sonar/bleeps, Z close-up, M mute, C clear added reflectors, Tab parameters, R reset.
@@ -12,7 +12,7 @@ if (canvas.width === 800 && canvas.height === 600) {
 
 const panel = new Image();
 panel.onerror = e => console.error(e.message);
-panel.src = "images/one_ping_only.jpg";
+panel.src = "../images/one_ping_only.jpg";
 
 // Work in panel pixels, relative to the centre of the glass.
 const CX = 828, CY = 469, R = 278;
@@ -51,8 +51,8 @@ async function openAudio() {
     master.connect(audio.destination);
     const load = async path => audio.decodeAudioData(await (await fetch(path)).arrayBuffer());
     const [pulse, hull, low, high] = await Promise.all([
-        load("sounds/one_ping_only_sonar.wav"), load("sounds/one_ping_only_hull.wav"),
-        load("sounds/one_ping_only_low.wav"), load("sounds/one_ping_only_high.wav")
+        load("../sounds/one_ping_only_sonar.wav"), load("../sounds/one_ping_only_hull.wav"),
+        load("../sounds/one_ping_only_low.wav"), load("../sounds/one_ping_only_high.wav")
     ]);
     pings = { pulse, low, high };
     const motor = audio.createBufferSource();

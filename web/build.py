@@ -66,7 +66,7 @@ def share_tags(title, description, path="", has_preview=False):
 
 def examples():
     paths = subprocess.check_output([
-        "git", "ls-files", "-z", "--", ":(glob)*.js", ":(glob)typescript/*.ts",
+        "git", "ls-files", "-z", "--", ":(glob)javascript/*.js", ":(glob)typescript/*.ts",
         ":(glob)typescript/*/main.ts", ":(exclude)*.d.ts",
     ], text=True)
     entries = {}
@@ -80,12 +80,12 @@ def examples():
 
 
 def export(entry, output):
-    # Include only the images and sounds used by this sketch.
-    assets = re.findall(r"""["'](?:res://)?((?:images|sounds)/[^"'\n]+)["']""",
+    # Sketches load assets relative to the entry file. --include uses the repository root.
+    assets = re.findall(r"""["'](?:res://)?((?:\.\./)*(?:images|sounds)/[^"'\n]+)["']""",
                         entry.read_text(encoding="utf-8"))
     command = ["mgfx", "compile", entry, "--web", "-o", output]
     for asset in sorted(set(assets)):
-        command.extend(["--include", asset])
+        command.extend(["--include", os.path.normpath(entry.parent / asset)])
     print(f"Exporting {entry}", flush=True)
     subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
 

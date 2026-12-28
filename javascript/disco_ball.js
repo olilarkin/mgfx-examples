@@ -18,7 +18,7 @@
 // The strobe flashes at most 2.1 times a second, but it is still a strobe. Press S, or
 // turn its slider down, if flashing lights are a problem for you.
 //
-// mgfx run disco_ball.js
+// mgfx run javascript/disco_ball.js
 
 const BANDS = 32;           // rows of tiles, from pole to pole
 const COLORED = 4, LAMPS = COLORED + 1;      // the last lamp is the strobe

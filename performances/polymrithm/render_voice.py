@@ -12,7 +12,7 @@ from scipy import fft, ndimage as nd, signal
 import soundfile as sf
 
 HERE = Path(__file__).resolve().parent
-SKETCH = HERE.parents[1] / "rim_to_rim.js"
+SKETCH = HERE.parents[1] / "javascript" / "rim_to_rim.js"
 SR = 24000
 HOP = 60  # 2.5 ms, exactly 120 samples at the playback rate
 RANGES = [(87, 116), (125, 197)]

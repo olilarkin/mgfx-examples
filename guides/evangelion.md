@@ -1,9 +1,9 @@
 # Evangelion
 
-Run [Evangelion](../evangelion.js) from the repository root.
+Run [Evangelion](../javascript/evangelion.js) from the repository root.
 
 ```sh
-mgfx run evangelion.js --watch
+mgfx run javascript/evangelion.js --watch
 ```
 
 The sketch cycles through nine monitors, five seconds each. Press **1–9** to loop a single monitor or **0** to restart the full sequence. Click or use **←** and **→** to step between monitors. **Space** pauses sound and picture, including the grain. Drag horizontally to scrub in silence. **R** restarts the selected loop.
@@ -39,7 +39,7 @@ The MAGI relays click when a vote changes. The two scanner sweeps converge on a 
 To package the sketch with sound, run
 
 ```sh
-mgfx compile evangelion.js --include sounds/evangelion.wav -o evangelion
+mgfx compile javascript/evangelion.js --include sounds/evangelion.wav -o evangelion
 ```
 
 ## Record one cycle
@@ -47,7 +47,7 @@ mgfx compile evangelion.js --include sounds/evangelion.wav -o evangelion
 MGFX records the picture only. With FFmpeg and Node.js installed, capture the 45-second loop with live sound muted, then run the [export helper](../performances/evangelion/compose.cjs). It runs the same audio mixer offline at the default volume and adds the stereo track without re-encoding the picture. Use a new output filename for each export.
 
 ```sh
-mgfx run evangelion.js --headless --no-hidpi --width 1440 --height 1080 \
+mgfx run javascript/evangelion.js --headless --no-hidpi --width 1440 --height 1080 \
   --params performances/evangelion/capture.json \
   --frames 1080 --fps 24 --bitrate 14000 --video picture.mp4
 node performances/evangelion/compose.cjs picture.mp4 evangelion.mp4

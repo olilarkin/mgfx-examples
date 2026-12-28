@@ -1,5 +1,5 @@
 // MGFX OS-72 · dual-trace oscilloscope
-// mgfx run oscilloscope.js --watch
+// mgfx run javascript/oscilloscope.js --watch
 // Drag a dial vertically, click its scale or use the wheel or arrow keys.
 // Click the glass or press Space to hold a capture. 1–4 select a view,
 // P particles/lines, G grid, T trigger, R reset.
@@ -13,7 +13,7 @@ if (canvas.width === 800 && canvas.height === 600) {
 }
 const panel = new Image();
 panel.onerror = e => console.error(e.message);
-panel.src = 'images/oscilloscope.jpg';
+panel.src = '../images/oscilloscope.jpg';
 let enamel;
 
 const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));

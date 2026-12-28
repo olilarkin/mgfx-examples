@@ -1,9 +1,9 @@
 # Rim to Rim
 
-An original percussion duet inspired by the exchanges between BC Manjunath and Prathap Ramachandra in [PolyMrithm](https://youtu.be/zqFnKn4y8Uw). The [sketch](../rim_to_rim.js) synthesizes the drums, voices, claps and sticks. Headphones make it easier to follow each player.
+An original percussion duet inspired by the exchanges between BC Manjunath and Prathap Ramachandra in [PolyMrithm](https://youtu.be/zqFnKn4y8Uw). The [sketch](../javascript/rim_to_rim.js) synthesizes the drums, voices, claps and sticks. Headphones make it easier to follow each player.
 
 ```sh
-mgfx run rim_to_rim.js --width 1280 --height 800
+mgfx run javascript/rim_to_rim.js --width 1280 --height 800
 ```
 
 The piece starts as soon as the stereo buffer is ready and loops every 98.4 seconds. In the web gallery, click to enable sound.
@@ -36,7 +36,7 @@ Both the stereo buffer and the animation use onset positions in samples at 48 kH
 Run these commands from the repository root with Node.js and FFmpeg installed. The second command mixes the same score and adds it to the silent render.
 
 ```sh
-mgfx render rim_to_rim.js --width 1280 --height 800 --fps 60 --duration 98.4 -o picture.mp4
-node rim_to_rim.js --pcm | ffmpeg -i picture.mp4 -f f32le -ar 48000 -ac 2 -i pipe:0 \
+mgfx render javascript/rim_to_rim.js --width 1280 --height 800 --fps 60 --duration 98.4 -o picture.mp4
+node javascript/rim_to_rim.js --pcm | ffmpeg -i picture.mp4 -f f32le -ar 48000 -ac 2 -i pipe:0 \
   -c:v copy -af volume=0.90 -c:a aac -b:a 256k -movflags +faststart rim_to_rim.mp4
 ```

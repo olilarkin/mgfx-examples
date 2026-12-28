@@ -17,7 +17,7 @@
 //   scroll            zoom                Space            autoplay on / off
 //   C                 calm the water      Tab              show / hide the sliders
 //
-// mgfx run examples/webgpu_js_demo/pool_synth.js
+// mgfx run javascript/pool_synth.js
 
 const VOICES = 8;
 const POINTS = 512;         // heights per lap

@@ -1,6 +1,6 @@
 // Sample Accurate: a 78 second piece for sound and picture, made of individually scheduled clicks.
 //
-//   mgfx run sample_accurate.js --width 1100 --height 780
+//   mgfx run javascript/sample_accurate.js --width 1100 --height 780
 //
 // Nothing here is an oscillator. Each note is a row of separate sounds, one AudioBufferSourceNode
 // per click, placed a whole number of samples apart: 432 samples is a 111 Hz note. That only

@@ -1,5 +1,5 @@
 // HELIO-6  |  MGFX native widgets + Canvas 2D
-// mgfx run helio_6.js --watch
+// mgfx run javascript/helio_6.js --watch
 //
 // Press I to inspect the native widgets. Click the patch number to browse
 // or click the name to edit it.

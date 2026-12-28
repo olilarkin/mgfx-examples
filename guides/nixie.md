@@ -4,11 +4,11 @@ Click a tube to put it on its own stand. Press **8**, drag sideways, then press 
 
 ![Four glowing Nixie tubes displaying 2026](../screenshots/nixie.jpg)
 
-Run [nixie.js](../nixie.js) from the repository root. The sketch uses WebGPU and needs no external assets.
+Run [nixie.js](../javascript/nixie.js) from the repository root. The sketch uses WebGPU and needs no external assets.
 
 ```sh
-mgfx run nixie.js --width 1280 --height 720
-mgfx compile nixie.js --web -o Nixie.html
+mgfx run javascript/nixie.js --width 1280 --height 720
+mgfx compile javascript/nixie.js --web -o Nixie.html
 ```
 
 | Control | Action |

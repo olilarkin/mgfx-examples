@@ -15,7 +15,7 @@
 //   Space            mutate            A         automatic shape changes on / off
 //   R                start again       Tab       show / hide the sliders
 //
-// mgfx run examples/webgpu_js_demo/mycelium.js
+// mgfx run javascript/mycelium_ball.js
 
 const AGENTS = 1 << 20;
 const N = 160;              // trail volume
