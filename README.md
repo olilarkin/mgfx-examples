@@ -21,14 +21,6 @@ JavaScript and TypeScript sketches for [MGFX](https://github.com/olilarkin/mgfx)
 
 Control guides are available for [Wet Show](guides/wet_show.md), [Jelly](guides/jelly.md), [OS-72 oscilloscope](guides/oscilloscope.md), [Helio-6](guides/helio_6.md), [Guitar tuner](guides/guitar_tuner.md), [Rim to Rim](guides/rim_to_rim.md), [One Ping Only](guides/one_ping_only.md), [Evangelion](guides/evangelion.md), [Nixie](guides/nixie.md), [CRT Clock](guides/crt_clock.md), [Cyanotype](guides/cyanotype.md), [Lava lamp](guides/lava_lamp.md), [Dreamachine](guides/dreamachine.md), [Van de Graaff](guides/van_de_graaff.md) and [Plasma ball](guides/plasma_ball.md).
 
-## Cover art
-
-These sketches draw their scenes in code, inspired by three record covers.
-
-- **Biosphere** takes its moonlit clouds from Knut Fjørtoft’s artwork for Biosphere’s album [*Patashnik*](https://biosphere.bandcamp.com/album/patashnik-reissue-with-bonus-album).
-- **Window Pane** takes its sunset and silhouette from the cover of Coil’s 1990 single [*Windowpane*](https://www.brainwashed.com/common/htdocs/discog/loci3.php).
-- **Newage** reimagines the sunlit tower from the Virgin edition of Ashra’s [*New Age of Earth*](https://musicbrainz.org/release/1100f327-eb05-49cc-a909-047699d7f697/cover-art).
-
 ## Running
 
 Install the `mgfx` command with Homebrew, or [build it from source](https://github.com/olilarkin/mgfx#building).
