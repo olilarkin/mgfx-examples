@@ -29,7 +29,6 @@ TITLES = {
     "opart_demo": "Op Art",
     "oscilloscope": "OS-72 oscilloscope",
     "rim_to_rim": "Rim to Rim",
-    "sketch": "Spiral",
     "van_de_graaff": "Van de Graaff",
 }
 FEATURED = ["lantern", "turnstone", "pelagia", "wet_show", "pinboard", "mycelium_ball"]
@@ -174,8 +173,9 @@ def build(site, output):
 
     if len(list(site.rglob("mgfx.wasm*"))) != 1:
         raise ValueError("Expected a single shared MGFX runtime")
-    description = (f"Play a synth, stir liquid light and explore a bloom of jellyfish in {len(cards)} "
-                   "interactive WebGPU demos with JavaScript and TypeScript source.")
+    description = ("Run interactive WebGPU demos built with MGFX. "
+                   "Explore the JavaScript and TypeScript source for real-time graphics, "
+                   "audio synthesis and user interfaces.")
     gallery = gallery.replace("@SHARE@", share_tags("MGFX Examples · Interactive graphics and sound", description))
     gallery = gallery.replace("@REPO@", REPO).replace("@COUNT@", str(len(cards)))
     (site / "index.html").write_text(gallery.replace("@CARDS@", "\n    ".join(cards)), encoding="utf-8")
