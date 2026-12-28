@@ -1,8 +1,8 @@
-// Newave — a low sun caught on the crown of a glass tower.
+// Newage — a low sun caught on the crown of a glass tower.
 // Inspired by the cover artwork for Ashra's album New Age of Earth.
 //
-// mgfx run javascript/newave.js --width 840 --height 840
-// mgfx compile javascript/newave.js --web -o newave.html
+// mgfx run javascript/newage.js --width 840 --height 840
+// mgfx compile javascript/newage.js --web -o newage.html
 //
 // Drag sideways to orbit, vertically to raise or lower the sun.
 // Click to send a flash down the glass.
@@ -398,7 +398,7 @@ setImGuiRender(() => {
     imgui.setNextWindowSize(Math.min(290,canvas.width-28),0,imgui.Cond.Appearing);
     // Keep the sketch's keyboard shortcuts active while the controls are open.
     const flags = imgui.WindowFlags;
-    if (imgui.begin("Newave",flags.NoSavedSettings | flags.NoNav | flags.NoFocusOnAppearing)) {
+    if (imgui.begin("Newage",flags.NoSavedSettings | flags.NoNav | flags.NoFocusOnAppearing)) {
         for (const [label,p] of Object.entries(controls)) {
             p.value = imgui.sliderFloat(label,p.value,p.min,p.max);
         }
@@ -413,7 +413,7 @@ setImGuiRender(() => {
 });
 
 async function main() {
-    if (!navigator.gpu) throw new Error("Newave needs WebGPU. Use mgfx run javascript/newave.js");
+    if (!navigator.gpu) throw new Error("Newage needs WebGPU. Use mgfx run javascript/newage.js");
     const adapter = await navigator.gpu.requestAdapter();
     if (!adapter) throw new Error("No WebGPU adapter available");
     const device = await adapter.requestDevice();
@@ -512,5 +512,5 @@ async function main() {
     requestAnimationFrame(frame);
 }
 
-window.title = "Newave";
+window.title = "Newage";
 await main();
