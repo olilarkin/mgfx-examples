@@ -13,9 +13,22 @@ JavaScript and TypeScript sketches for [MGFX](https://github.com/olilarkin/mgfx)
 | [![Sample Accurate](screenshots/sample_accurate.jpg)](https://olilarkin.github.io/mgfx-examples/sample_accurate/)<br>[Sample Accurate](sample_accurate.js) | [![Kaleidoscope](screenshots/kaleidoscope.jpg)](https://olilarkin.github.io/mgfx-examples/kaleidoscope/)<br>[Kaleidoscope](kaleidoscope.js) | [![Wet Show](screenshots/wet_show.jpg)](https://olilarkin.github.io/mgfx-examples/wet_show/)<br>[Wet Show](wet_show.js) |
 | [![Jelly](screenshots/jelly.jpg)](https://olilarkin.github.io/mgfx-examples/jelly/)<br>[Jelly](jelly.js) | [![OS-72 oscilloscope](screenshots/oscilloscope.jpg)](https://olilarkin.github.io/mgfx-examples/oscilloscope/)<br>[OS-72 oscilloscope](oscilloscope.js) | [![Helio-6](screenshots/helio_6.jpg)](https://olilarkin.github.io/mgfx-examples/helio_6/)<br>[Helio-6](helio_6.js) |
 | [![Op Art](screenshots/opart_demo.jpg)](https://olilarkin.github.io/mgfx-examples/opart_demo/)<br>[Op Art](opart_demo.js) | [![Image cube](screenshots/image_cube.jpg)](https://olilarkin.github.io/mgfx-examples/image_cube/)<br>[Image cube](image_cube.js) | [![Triangle](screenshots/triangle.jpg)](https://olilarkin.github.io/mgfx-examples/triangle/)<br>[Triangle](triangle.js) |
-| [![Guitar tuner](screenshots/guitar_tuner.jpg)](https://olilarkin.github.io/mgfx-examples/guitar_tuner/)<br>[Guitar tuner](guitar_tuner.js) | [![Rim to Rim](screenshots/rim_to_rim.jpg)](https://olilarkin.github.io/mgfx-examples/rim_to_rim/)<br>[Rim to Rim](rim_to_rim.js) | |
+| [![Guitar tuner](screenshots/guitar_tuner.jpg)](https://olilarkin.github.io/mgfx-examples/guitar_tuner/)<br>[Guitar tuner](guitar_tuner.js) | [![Rim to Rim](screenshots/rim_to_rim.jpg)](https://olilarkin.github.io/mgfx-examples/rim_to_rim/)<br>[Rim to Rim](rim_to_rim.js) | [![Biosphere](screenshots/biosphere.jpg)](https://olilarkin.github.io/mgfx-examples/biosphere/)<br>[Biosphere](biosphere.js) |
+| [![Window Pane](screenshots/window_pane.jpg)](https://olilarkin.github.io/mgfx-examples/window_pane/)<br>[Window Pane](window_pane.js) | [![Newave](screenshots/newave.jpg)](https://olilarkin.github.io/mgfx-examples/newave/)<br>[Newave](newave.js) | [![One Ping Only](screenshots/one_ping_only.jpg)](https://olilarkin.github.io/mgfx-examples/one_ping_only/)<br>[One Ping Only](one_ping_only.js) |
+| [![Evangelion](screenshots/evangelion.jpg)](https://olilarkin.github.io/mgfx-examples/evangelion/)<br>[Evangelion](evangelion.js) | [![Nixie](screenshots/nixie.jpg)](https://olilarkin.github.io/mgfx-examples/nixie/)<br>[Nixie](nixie.js) | [![LED Wall](screenshots/led_wall.jpg)](https://olilarkin.github.io/mgfx-examples/led_wall/)<br>[LED Wall](led_wall.js) |
+| [![CRT Clock](screenshots/crt_clock.jpg)](https://olilarkin.github.io/mgfx-examples/crt_clock/)<br>[CRT Clock](crt_clock.js) | [![Cyanotype](screenshots/cyanotype.jpg)](https://olilarkin.github.io/mgfx-examples/cyanotype/)<br>[Cyanotype](cyanotype.js) | [![Lava lamp](screenshots/lava_lamp.jpg)](https://olilarkin.github.io/mgfx-examples/lava_lamp/)<br>[Lava lamp](lava_lamp.js) |
+| [![Dreamachine](screenshots/dreamachine.jpg)](https://olilarkin.github.io/mgfx-examples/dreamachine/)<br>[Dreamachine](dreamachine.js) · [Flashing light warning](guides/dreamachine.md) | [![Van de Graaff](screenshots/van_de_graaff.jpg)](https://olilarkin.github.io/mgfx-examples/van_de_graaff/)<br>[Van de Graaff](van_de_graaff.js) | [![Plasma ball](screenshots/plasma_ball.jpg)](https://olilarkin.github.io/mgfx-examples/plasma_ball/)<br>[Plasma ball](plasma_ball.js) |
+| | [![Disco Ball](screenshots/disco_ball.jpg)](https://olilarkin.github.io/mgfx-examples/disco_ball/)<br>[Disco Ball](disco_ball.js) · Flashing lights. Press **S** to turn off the strobe. | |
 
-Some sketches have a guide to their controls: [Wet Show](guides/wet_show.md), [Jelly](guides/jelly.md), [OS-72 oscilloscope](guides/oscilloscope.md), [Helio-6](guides/helio_6.md), [Guitar tuner](guides/guitar_tuner.md) and [Rim to Rim](guides/rim_to_rim.md).
+Control guides are available for [Wet Show](guides/wet_show.md), [Jelly](guides/jelly.md), [OS-72 oscilloscope](guides/oscilloscope.md), [Helio-6](guides/helio_6.md), [Guitar tuner](guides/guitar_tuner.md), [Rim to Rim](guides/rim_to_rim.md), [One Ping Only](guides/one_ping_only.md), [Evangelion](guides/evangelion.md), [Nixie](guides/nixie.md), [CRT Clock](guides/crt_clock.md), [Cyanotype](guides/cyanotype.md), [Lava lamp](guides/lava_lamp.md), [Dreamachine](guides/dreamachine.md), [Van de Graaff](guides/van_de_graaff.md) and [Plasma ball](guides/plasma_ball.md).
+
+## Cover art
+
+These sketches draw their scenes in code, inspired by three record covers.
+
+- **Biosphere** takes its moonlit clouds from Knut Fjørtoft’s artwork for Biosphere’s album [*Patashnik*](https://biosphere.bandcamp.com/album/patashnik-reissue-with-bonus-album).
+- **Window Pane** takes its sunset and silhouette from the cover of Coil’s 1990 single [*Windowpane*](https://www.brainwashed.com/common/htdocs/discog/loci3.php).
+- **Newave** reimagines the sunlit tower from the Virgin edition of Ashra’s [*New Age of Earth*](https://musicbrainz.org/release/1100f327-eb05-49cc-a909-047699d7f697/cover-art).
 
 ## Running
 
@@ -71,3 +84,7 @@ mgfx compile lantern.js -o lantern
 ```
 
 The [TypeScript notes](typescript/README.md) cover type checking and recording Mycelium. Their paths and commands assume the sketches are inside the main MGFX repository.
+
+## License
+
+These examples are available for non-commercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE). Third-party artwork and assets remain subject to their own terms.

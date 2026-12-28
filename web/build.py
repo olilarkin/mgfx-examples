@@ -19,15 +19,18 @@ SITE = f"https://{OWNER.lower()}.github.io/{REPOSITORY}/"
 TITLES = {
     "alpaca_tunnel": "Alpacalypse",
     "bloom": "In Bloom",
+    "crt_clock": "CRT Clock",
     "escher": "The Long Way Up",
     "helio_6": "Helio-6",
     "image_cube": "Image cube",
     "koi": "Koi pond",
+    "led_wall": "LED Wall",
     "mycelium_ball": "Mycelium ball",
     "opart_demo": "Op Art",
     "oscilloscope": "OS-72 oscilloscope",
     "rim_to_rim": "Rim to Rim",
     "sketch": "Spiral",
+    "van_de_graaff": "Van de Graaff",
 }
 FEATURED = ["lantern", "turnstone", "pelagia", "wet_show", "pinboard", "mycelium_ball"]
 
