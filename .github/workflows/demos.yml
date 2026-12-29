@@ -28,8 +28,8 @@ jobs:
       - name: Install MGFX and esbuild
         working-directory: ${{ runner.temp }}
         run: |
-          curl -fsSL --retry 3 -o mgfx.tar.gz https://github.com/olilarkin/mgfx/releases/download/v0.0.3/mgfx-cli-mac-ARM64.tar.gz
-          echo '18e4cedb65ec496c8e3b2738583fc8e0656d2c2855d707722a27dbaefafd436e  mgfx.tar.gz' | shasum -a 256 -c -
+          curl -fsSL --retry 3 -o mgfx.tar.gz https://github.com/olilarkin/mgfx/releases/download/v0.0.6/mgfx-cli-mac-ARM64.tar.gz
+          echo '2a2710314083d1372947538e610146ead72cc7d534f0b4d3e04c6b51da2aec32  mgfx.tar.gz' | shasum -a 256 -c -
           tar -xzf mgfx.tar.gz
           echo "$RUNNER_TEMP/mgfx-cli-mac-ARM64" >> "$GITHUB_PATH"
           npm install --prefix tools --ignore-scripts --no-audit --no-fund esbuild@0.28.2

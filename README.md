@@ -18,9 +18,9 @@ JavaScript and TypeScript sketches for [MGFX](https://github.com/olilarkin/mgfx)
 | [![Evangelion](screenshots/evangelion.jpg)](https://olilarkin.github.io/mgfx-examples/evangelion/)<br>[Evangelion](javascript/evangelion.js) | [![Nixie](screenshots/nixie.jpg)](https://olilarkin.github.io/mgfx-examples/nixie/)<br>[Nixie](javascript/nixie.js) | [![LED Wall](screenshots/led_wall.jpg)](https://olilarkin.github.io/mgfx-examples/led_wall/)<br>[LED Wall](javascript/led_wall.js) |
 | [![CRT Clock](screenshots/crt_clock.jpg)](https://olilarkin.github.io/mgfx-examples/crt_clock/)<br>[CRT Clock](javascript/crt_clock.js) | [![Cyanotype](screenshots/cyanotype.jpg)](https://olilarkin.github.io/mgfx-examples/cyanotype/)<br>[Cyanotype](javascript/cyanotype.js) | [![Lava lamp](screenshots/lava_lamp.jpg)](https://olilarkin.github.io/mgfx-examples/lava_lamp/)<br>[Lava lamp](javascript/lava_lamp.js) |
 | [![Dreamachine](screenshots/dreamachine.jpg)](https://olilarkin.github.io/mgfx-examples/dreamachine/)<br>[Dreamachine](javascript/dreamachine.js) · [Flashing light warning](guides/dreamachine.md) | [![Van de Graaff](screenshots/van_de_graaff.jpg)](https://olilarkin.github.io/mgfx-examples/van_de_graaff/)<br>[Van de Graaff](javascript/van_de_graaff.js) | [![Plasma ball](screenshots/plasma_ball.jpg)](https://olilarkin.github.io/mgfx-examples/plasma_ball/)<br>[Plasma ball](javascript/plasma_ball.js) |
-| [![Hourglass](screenshots/hourglass.jpg)](https://olilarkin.github.io/mgfx-examples/hourglass/)<br>[Hourglass](javascript/hourglass.js) · [Controls](guides/hourglass.md) | | |
+| [![Hourglass](screenshots/hourglass.jpg)](https://olilarkin.github.io/mgfx-examples/hourglass/)<br>[Hourglass](javascript/hourglass.js) · [Controls](guides/hourglass.md) | [![Flyby](screenshots/flyby.jpg)](https://olilarkin.github.io/mgfx-examples/flyby/)<br>[Flyby](javascript/flyby.js) · [Headphone guide](guides/flyby.md) | |
 
-Control guides are available for [Wet Show](guides/wet_show.md), [Jelly](guides/jelly.md), [OS-72 oscilloscope](guides/oscilloscope.md), [Helio-6](guides/helio_6.md), [Guitar tuner](guides/guitar_tuner.md), [Rim to Rim](guides/rim_to_rim.md), [One Ping Only](guides/one_ping_only.md), [Evangelion](guides/evangelion.md), [Nixie](guides/nixie.md), [CRT Clock](guides/crt_clock.md), [Cyanotype](guides/cyanotype.md), [Lava lamp](guides/lava_lamp.md), [Dreamachine](guides/dreamachine.md), [Van de Graaff](guides/van_de_graaff.md), [Plasma ball](guides/plasma_ball.md) and [Hourglass](guides/hourglass.md).
+Control guides are available for [Wet Show](guides/wet_show.md), [Jelly](guides/jelly.md), [OS-72 oscilloscope](guides/oscilloscope.md), [Helio-6](guides/helio_6.md), [Guitar tuner](guides/guitar_tuner.md), [Rim to Rim](guides/rim_to_rim.md), [One Ping Only](guides/one_ping_only.md), [Evangelion](guides/evangelion.md), [Nixie](guides/nixie.md), [CRT Clock](guides/crt_clock.md), [Cyanotype](guides/cyanotype.md), [Lava lamp](guides/lava_lamp.md), [Dreamachine](guides/dreamachine.md), [Van de Graaff](guides/van_de_graaff.md), [Plasma ball](guides/plasma_ball.md), [Hourglass](guides/hourglass.md) and [Flyby](guides/flyby.md).
 
 ## Running
 
@@ -47,7 +47,7 @@ Add `--watch` to reload when you save the script, or `--fullscreen` to fill the 
 
 The [Web demos workflow](.github/workflows/demos.yml) checks pull requests and publishes changes on `main` to GitHub Pages. The gallery asks the browser to prefetch the small HTML pages for visible demos unless Data Saver is on. Opening a demo loads its files alongside the compressed MGFX runtime, which all demos share.
 
-With Git, Python 3, a web-enabled MGFX CLI and esbuild on your PATH, run these commands from the repository root. Open [localhost:8000](http://localhost:8000/) to try the result.
+With Git, Python 3, a web-enabled MGFX CLI (0.0.6 or newer for binaural audio) and esbuild on your PATH, run these commands from the repository root. Open [localhost:8000](http://localhost:8000/) to try the result.
 
 ```sh
 python3 web/build.py
