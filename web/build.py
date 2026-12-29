@@ -80,13 +80,15 @@ def examples():
 
 def export(entry, output):
     # Sketches load assets relative to the entry file. --include uses the repository root.
-    assets = re.findall(r"""["'](?:res://)?((?:\.\./)*(?:images|sounds)/[^"'\n]+)["']""",
-                        entry.read_text(encoding="utf-8"))
+    source = entry.read_text(encoding="utf-8")
+    assets = re.findall(r"""["'](?:res://)?((?:\.\./)*(?:images|sounds)/[^"'\n]+)["']""", source)
     command = ["mgfx", "compile", entry, "--web", "-o", output]
     for asset in sorted(set(assets)):
         command.extend(["--include", os.path.normpath(entry.parent / asset)])
     print(f"Exporting {entry}", flush=True)
     subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
+    if "ResonanceAudio" in source and not (output / "resonance_audio.wasm").is_file():
+        raise RuntimeError(f"{entry} requires MGFX 0.0.6 or newer for spatial audio")
 
     page = (output / "index.html").read_text(encoding="utf-8")
     manifest = re.search(r'id="project">(.*?)</script>', page)
@@ -119,6 +121,11 @@ def shared_runtime(output, site):
         shutil.copyfile(output / "mgfx.js", runtime / "mgfx.js")
         shutil.copyfile("web/runtime.js", runtime / "runtime.js")
         (runtime / "mgfx.wasm.gz").write_bytes(gzip.compress(wasm, compresslevel=9, mtime=0))
+    # Only spatial sketches export the decoder, filter banks and notices.
+    # Keep them beside mgfx.js even if a different demo created the runtime.
+    for asset in output.glob("resonance_*"):
+        if not (runtime / asset.name).exists():
+            shutil.copyfile(asset, runtime / asset.name)
     return runtime.name
 
 
